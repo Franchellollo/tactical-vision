@@ -1,0 +1,15 @@
+{
+  "name": "tactical-vision",
+  "private": true,
+  "version": "0.3.1",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build": "node tools/build.mjs",
+    "verify": "node qa/verify-release.mjs"
+  },
+  "engines": {
+    "node": ">=24.2.0"
+  }
+}
