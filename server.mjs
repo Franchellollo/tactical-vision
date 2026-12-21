@@ -2,7 +2,7 @@ import http from 'node:http';
 import fs from 'node:fs/promises';
 const host='127.0.0.1';
 const privateMode = process.argv[2]==='--grid';
-const port = privateMode ? 8797 : 8796;
+const port = privateMode ? 8867 : 8866;
 const origin='http://'+host+':'+port;
 let report;
 if(privateMode) {
@@ -14,7 +14,7 @@ if(privateMode) {
   report=Buffer.from(JSON.stringify(study));
 }
 const files=new Map();
-for(const name of ['index.html','main.css','mark.svg','main.mjs','map.mjs','metrics.mjs','demo.mjs','coach.mjs','compare.mjs','scouting.mjs']){
+for(const name of ['index.html','main.css','mark.svg','board.mjs','board.css','rehearsal.mjs','rehearsal.css','playbook.mjs','playbook.css','pregame.mjs','pregame.css','review.mjs','review.css','replay.mjs','replay.css','insights.mjs','main.mjs','map.mjs','metrics.mjs','demo.mjs','coach.mjs','compare.mjs','scouting.mjs']){
   const file=new URL('./app/'+name,import.meta.url);
   const stat=await fs.lstat(file);
   if(!stat.isFile()||stat.nlink!==1)throw Error('Requires regular app files');

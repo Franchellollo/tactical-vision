@@ -1,0 +1,59 @@
+.rt-tracks{padding:10px 0 13px;border-top:1px solid var(--line);margin-top:5px}
+.rt-track-title{font-size:13px;font-weight:600;margin-bottom:6px;color:#c3d6e5}
+.rt-track{display:grid;align-items:center;gap:8px;grid-template-columns:16px minmax(0,1fr) 64px;color:var(--player);font:700 13px var(--mono);text-align:center;min-height:20px}
+.rt-track svg{width:100%;height:12px;overflow:visible}
+.rt-track span{font:12px 'Segoe UI',sans-serif;color:var(--less);text-align:right}
+@media print{.rt-tracks{display:none!important}}
+/* Planned movement. The observation layer never advances with the clock. */
+.tb .tb-plot{flex:1 1 auto;min-height:0}
+.tb .tb-tools{padding:9px 14px}
+.rt-title,.rt-bar,.rt-roster,.rt-point,.rt-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rt-deck{background:linear-gradient(115deg,#142431,#101b26);border-top:1px solid #2a4050;padding:10px 17px 7px}
+.rt-title{gap:10px 17px;font-size:13px}
+.rt-title>b{color:#dbe9f5;font-weight:650}
+.rt-roster{gap:6px}
+.rt-c1{--player:#70f4ce}.rt-c2{--player:#75c4ff}.rt-c3{--player:#ff9779}.rt-c4{--player:#f6cc69}.rt-c5{--player:#d2acf9}
+.rt-roster .rt-player{background:#101a25;color:#acbdce;border:1px dashed #56687a;border-radius:50%;font:700 14px var(--mono);min-height:30px;width:30px;padding:0}
+.rt-roster .rt-player.has-route,.rt-roster .rt-player:hover,.rt-roster .rt-player[aria-pressed=true]{color:#091725;border:1px solid var(--player);background:var(--player)}
+.rt-roster .rt-player[aria-pressed=true]{outline:2px solid var(--player);outline-offset:2px}
+.rt-caption,.rt-marks{color:#adc2d4;font-size:12px}
+.rt-caption{margin-left:auto}
+.rt-bar{margin-top:5px;flex-wrap:nowrap;gap:8px}
+.rt-bar button{padding:0 6px;min-height:34px}
+.rt-play{color:#08241c;background:var(--mint);width:38px;font-size:16px}
+.rt-play:hover{background:#c3ffe8}.rt-speed{color:#d2e7fa;font:700 14px var(--mono);min-width:45px}
+.rt-reset{color:#d2e7fa;font-size:20px}
+.rt-clock{min-width:60px;font:700 16px var(--mono);color:var(--mint);text-align:center;white-space:nowrap}
+.rt-rail{min-width:50px;flex:1 1 auto;padding-top:5px}
+.rt-seek{margin:0;width:100%;height:20px;display:block;cursor:pointer;accent-color:var(--mint)}
+.rt-marks{display:flex;justify-content:space-between;font:12px var(--mono);padding-inline:5px;position:relative}
+.rt-marks span{flex:1;text-align:center}.rt-marks span:first-child{text-align:left;flex:0 1 12%}.rt-marks span:last-child{text-align:right;flex:0 1 12%;white-space:nowrap}
+.rt-point{background:#173032;border-bottom:1px solid #27484b;font-size:13px;padding:6px 15px}
+.rt-point button,.rt-actions button{background:#172a38;color:#dbedfa;border:1px solid #355060;font-size:12px;min-height:31px;padding:4px 9px}
+.rt-point button:hover,.rt-actions button:hover{background:#21435a}
+.rt-notice{color:var(--gold)}.rt-info{margin-right:5px;font-weight:600}.rt-time{color:var(--mint);font:700 14px var(--mono)}
+.rt-actions{gap:5px}
+.tb .tb-key{padding:9px 16px 3px}.tb .tb-hint{padding:1px 16px 10px;font-size:12px}
+.tb .tb-head{margin-bottom:10px}
+.tb .tb-evidence{gap:8px}
+.tb .tb-drill{margin-top:auto}
+@media(max-width:1120px){.rt-caption{margin-left:0}.rt-title{gap:6px 12px}.rt-actions button{padding:5px 8px}.tb .tb-tools{gap:6px}}
+@media(max-width:600px){
+ .rt-deck{padding:10px}.rt-caption{display:none}.rt-title{justify-content:space-between}
+ .rt-bar{gap:4px}.rt-title>b{font-size:12px}.rt-play{width:33px}.rt-reset{font-size:16px}.rt-clock{min-width:48px;font-size:13px}
+ .rt-speed{min-width:32px;font-size:12px}.rt-bar button{padding:0 3px}
+ .rt-rail{padding-top:7px}.rt-marks{font-size:10px;padding-inline:0}.rt-marks span:nth-child(even){display:none}
+ .tb .tb-tools{padding:7px 10px}
+ .tb .tb-tools .switch button{font-size:12px;padding:6px 3px}
+ .tb .tb-tools button{min-height:34px}
+ .rt-actions{gap:4px}.tb .rt-actions button{font-size:12px;padding:4px 6px}
+ .rt-point{gap:4px;padding:6px 10px}.rt-point button{min-height:34px}
+ .rt-roster .rt-player{min-height:32px;width:32px}
+ .tb .tb-plot{min-height:180px}
+}
+@media print{
+ .tb-shelf,.rt-editor,.rt-host{display:none!important}
+ .rt-overlay{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .tb .tb-evidence {gap:5px 18px}
+ .tb .tb-drill{margin-top:4px}
+}

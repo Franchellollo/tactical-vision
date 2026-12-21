@@ -15,6 +15,12 @@
 !/app/*.mjs
 !/app/mark.svg
 !/app/main.css
+!/app/board.css
+!/app/playbook.css
+!/app/pregame.css
+!/app/rehearsal.css
+!/app/replay.css
+!/app/review.css
 !/app/index.html
 !/docs/
 /docs/*
@@ -47,6 +53,13 @@
 !/media/01-scout.png
 !/media/02-first-cast.png
 !/media/03-exception.png
+!/media/02-compare.png
+!/media/03-replay.png
+!/media/04-self-scout.png
+!/media/05-brief.png
+!/media/06-match-prep.png
+!/media/07-simulator.png
+!/media/08-rehearsal.png
 !/qa/
 /qa/*
 !/qa/verify-release.mjs

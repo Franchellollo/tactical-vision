@@ -1,0 +1,69 @@
+/* Opening plan and drawing board */
+.tb{margin:22px 0;overflow-wrap:anywhere;--violet:#c6acff}
+.tb-head,.tb-tools,.tb-key,.tb-fields,.tb-notes{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tb-head{justify-content:space-between;margin-bottom:16px}
+.tb-head h2{font-size:25px;margin:4px 0;letter-spacing:-.7px}
+.tb-head p,.tb-small,.tb-notes small,.tb-key,.tb-hint{color:var(--less);font-size:13px}
+.tb-fields{flex:1 1 415px;max-width:570px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}
+.tb-control{min-width:0;background:var(--card);border:1px solid #334455;border-radius:10px;padding:8px 13px;color:var(--mint);font-size:12px;font-weight:600}
+.tb-control:nth-child(2),.tb-gold{color:var(--gold)}
+.tb-control:nth-child(3),.tb-purple{color:var(--violet)}
+.tb-mint{color:var(--mint)}
+.tb-layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(352px,1fr);gap:16px}
+.tb-map{overflow:hidden;display:flex;flex-direction:column}
+.tb-tools{padding:12px 16px;gap:8px;border-bottom:1px solid var(--line)}
+.tb-tools .switch{margin-right:auto}
+.tb-tools button{font-size:13px;padding:6px 10px}
+.tb-plot{display:block;width:100%;height:auto;max-height:575px;flex:auto;background:radial-gradient(ellipse at 50% 20%,#152532,#0c151f 85%);user-select:none}
+.tb-plot.tb-drawing{cursor:crosshair;touch-action:none}
+.tb-plot.tb-drawing>*{pointer-events:none}
+.tb-plot:focus-visible,.tb-notes textarea:focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
+.tb-key{padding:13px 18px 5px;border-top:1px solid var(--line);font-size:13px;font-weight:600;gap:5px 16px}
+.tb-hint{padding:2px 18px 14px}
+.tb-evidence{display:flex;flex-direction:column;padding:19px 21px;gap:7px;font-variant-numeric:tabular-nums}
+.tb-row{display:grid;grid-template-columns:minmax(0,1fr) auto 57px;align-items:center;gap:4px 9px;margin:7px 0}
+.tb-window{font-size:12px;font-weight:600}.tb-window b{display:block;font:600 16px var(--mono)}
+.tb-row strong{font-size:24px;color:var(--ink);letter-spacing:-.6px}
+.tb-rate{text-align:right;font-size:18px}
+.tb-row progress{grid-column:1/-1;width:100%;height:6px;appearance:none;background:#293846;border:0;border-radius:6px;overflow:hidden;color:inherit}
+.tb-row progress::-webkit-progress-bar{background:#293846}
+.tb-row progress::-webkit-progress-value{background:currentColor;border-radius:6px}
+.tb-row progress::-moz-progress-bar{background:currentColor}
+.tb-review{grid-column:1/-1;justify-self:start;min-height:26px;padding:2px 6px;font-size:13px;margin-left:-6px}
+.tb-drill{border-radius:8px;border-left:3px solid #54d8b8;background:#153334;padding:12px 14px;margin:5px 0;font-size:14px}
+.tb-drill b{color:var(--mint)}.tb-drill small{display:block;color:var(--gold);margin-top:5px}
+.tb-notes{padding:15px 20px;gap:6px 12px;font-weight:600;margin-top:16px}
+.tb-notes small{font-weight:400}
+.tb-notes textarea{width:100%;font:400 15px/1.45 'Segoe UI',sans-serif;resize:vertical;min-height:62px;background:#0b1520;color:var(--ink);border:1px solid #344556;border-radius:8px;padding:9px 12px}
+@media(max-width:930px){
+ .tb-layout{grid-template-columns:minmax(0,1fr)}
+ .tb-fields{max-width:none}
+ .tb-evidence,.tb-notes{padding:16px}
+}
+@media(max-width:520px){
+ .tb-head h2{font-size:22px}
+ .tb-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tb-control:first-child{grid-column:1/-1}
+ .tb-tools{padding:8px;gap:6px}
+ .tb-tools .switch{width:100%}.tb-tools .switch button{flex:1}
+ .tb-key,.tb-hint{font-size:12px;padding-left:12px;padding-right:12px}
+ .tb-plot .zone-tag text{font-size:15px}
+ .tb-row strong{font-size:21px}
+}
+
+.tb-team{margin-top:14px}
+.tb-team summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--mint);padding:12px 19px;border-radius:13px}
+.tb-team summary:hover{background:#162632}
+.tb-team summary:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.tb-roster{max-height:270px;overflow:auto;padding:0 18px 12px}
+.tb-roster table{margin-top:6px;white-space:normal;table-layout:fixed}
+.tb-roster th,.tb-roster td{padding:7px 5px;font-size:13px;text-align:right}
+.tb-roster th:first-child{text-align:left;color:var(--ink);width:56%}
+.tb-roster thead th{position:sticky;top:0;background:#192733}
+.tb-roster tbody th{font-weight:500}
+@media(max-width:520px){
+ .tb-team summary{padding:11px 12px;font-size:13px}
+ .tb-roster{padding:0 10px 10px}
+ .tb-roster th,.tb-roster td{font-size:12px}
+ .tb-roster th:first-child{width:48%}
+}

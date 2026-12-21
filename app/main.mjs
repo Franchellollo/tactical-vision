@@ -1,7 +1,12 @@
 import {validate,scout,contains} from './metrics.mjs';
 import {compareGames,comparisonNote,gameCards,suggestZone,openingTiming} from './compare.mjs';
 import {example} from './demo.mjs';
+import {demoOpposition} from './insights.mjs';
+import {latePanel,selfPanel,coachSheet} from './review.mjs';
+import {mountReplay} from './replay.mjs';
 import {draw} from './map.mjs';
+import {mountBoard} from './board.mjs';
+import {pregameProfiles,prepPanel} from './pregame.mjs';
 import {readout,patterns} from './coach.mjs';
 import {loadLocal,localInfo,rankingBlock,preparation,inspectRound} from './scouting.mjs';
 const $=s=>document.querySelector(s);
@@ -10,6 +15,54 @@ const element=(tag,cls='',txt)=>{
 };
 const click=(s,fn)=>{$(s).onclick=fn};
 const demoData=validate(example());
+const initial=new URLSearchParams(location.search).get('view');
+let panel=['prep','board','self','replay'].includes(initial)?initial:'',beforeSheet='',stopReplay=null,pinned=null;
+const boards=new Map();
+function leaveExtra(){
+ if(stopReplay)stopReplay();
+ stopReplay=null;
+ const host=$('#extra');if(host)host.replaceChildren();
+ const wasSelf=panel==='self'||panel==='prep';
+ panel='';
+ if(wasSelf)syncOptions();
+}
+function jumpPanel(name){
+ if(privateView&&name==='brief')return;
+ const prev=panel;
+ leaveExtra();panel=name;
+ if(name==='brief')beforeSheet=prev;
+ if(name==='self'||name==='prep'){view='scout';syncOptions()}
+ render();
+ if(name)window.scrollTo(0,0);
+}
+function pickLate(row){
+ const e=study.entries.find(x=>x.sample.rounds.includes(row));
+ if(!e)return;
+ pinned=row;selectedGame=e;result=e.sample;focus=true;zoom=false;chosen=e.sample.rounds.indexOf(row);
+ render();$('#mapTitle').scrollIntoView({block:'center'});
+}
+function boardFor(h){
+ const key=JSON.stringify([filter.team,filter.map,filter.side,h.player,h.ability]);
+ if(!boards.has(key))boards.set(key,{});
+ return boards.get(key);
+}
+function boardRound(row){
+ leaveExtra();mode=1;view='scout';comparing=true;filter.zone=row.zone;manualZone=true;
+ focus=false;chosen=-1;page=0;selectedGame=null;update();
+ const entry=study.entries.find(e=>e.id===row.matchId&&e.sample.total);
+ const chosenRow=entry?.sample.rounds.find(r=>r.round===row.round);
+ if(chosenRow)pickLate(chosenRow);
+}
+function setProfile(h){
+ mode=1;Object.assign(filter,{player:h.player,ability:h.ability,zone:h.zone});manualZone=true;
+ focus=false;chosen=-1;page=0;selectedGame=null;zoom=false;pinned=null;
+}
+function openHabit(h,where='compare'){
+ leaveExtra();view='scout';comparing=true;setProfile(h);update();
+ if(where==='board')boardFor(h).zone=h.zone;
+ if(where!=='compare')jumpPanel(where);
+ window.scrollTo(0,0);
+}
 const privateView=!!document.querySelector('meta[name="local-pilot"][content="grid"]');
 let manualZone=false;
 let comparing=new URLSearchParams(location.search).get('view')==='compare';
@@ -25,6 +78,7 @@ let mode=1;
 function period(i){return [tr('Pirms sākuma','Pre-round'),'0–20 s','20–40 s','40+ s',tr('Viss raunds','All live'),tr('Ar sagatavošanos','Incl. pre-round')][i]}
 const side=s=>s==='defense'?tr('Aizsardzība','Defense'):tr('Uzbrukums','Attack');
 const paths={
+ play:'M7 4v16l13-8Z',
  compare:'M3 19V8h4v11H3Zm7 0V3h4v16h-4Zm7 0v-8h4v8h-4Z',
  scout:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
  log:'M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1',
@@ -41,32 +95,38 @@ const paths={
 const ico=k=>'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(k==='dot'?4:1.75)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
 const original=()=>data===demoData;
 function setup(){
+ if(stopReplay){stopReplay();stopReplay=null}
  document.documentElement.lang=lv?'lv':'en';
  $('#app').innerHTML=`
  <header><div class="page bar">
   <div class="brand"><img src="/mark.svg" alt="" width="39" height="39"><div>Tactical Vision<small>ARLANIKO</small></div></div>
   <nav aria-label="${tr('Skati','Views')}">
+    <button id="prep">${ico('report')}${tr('Plāns','Match prep')}</button>
     <button id="scout">${ico('scout')}${tr('Analīze','Scout')}</button>
     <button id="compare">${ico('compare')}${tr('Salīdzināt','Compare')}</button>
+    <button id="replay">${ico('play')}${tr('Atkārtot','Replay')}</button>
+    <button id="board">${ico('grid')}${tr('Simulators','Simulator')}</button>
+    <button id="selfScout">${ico('target')}${tr('Mūsu komanda','Self-scout')}</button>
     <button id="log">${ico('log')}${tr('Raundi','Round log')}</button>
-    <button id="how">${ico('info')}${tr('Metode','Method')}</button>
   </nav>
-  <div class="util"><button id="lang" aria-label="${tr('Switch to English','Pārslēgt latviski')}">${tr('EN','LV')}</button><button class="outline" id="open">${ico('folder')}${tr('Dati','Data')}</button></div>
+  <div class="util"><button id="how" title="${tr('Metode','Method')}" aria-label="${tr('Metode','Method')}">${ico('info')}</button><button id="lang" aria-label="${tr('Switch to English','Pārslēgt latviski')}">${tr('EN','LV')}</button><button class="outline" id="open">${ico('folder')}${tr('Dati','Data')}</button></div>
  </div></header>
  <main class="page">
-  <section class="headline"><div><div class="eyebrow"><span class="game">VALORANT</span><span class="slash">/</span>${tr('Pretinieku izpēte','Opponent scouting')}</div>
+  <section class="headline"><div><div class="eyebrow"><span class="game">VALORANT</span><span class="slash">/</span><span id="perspective"></span></div>
   <h1 id="pageTitle"></h1></div>
-  <div class="headActions"><span class="badge" id="source"></span><button class="accent" id="export">${ico('report')}${tr('Eksportēt atskaiti','Export brief')}</button></div></section>
+  <div class="headActions"><span class="badge" id="source"></span><button class="outline" id="export">${ico('report')}${tr('TXT dati','Round TXT')}</button><button class="accent" id="sheet">${ico('report')}${tr('Trenera PDF','Coach brief')}</button></div></section>
   <section id="explore" hidden aria-label="${tr('Atkārtotas pozīcijas','Recurring positions')}"></section>
   <section class="filters" aria-label="${tr('Filtri','Filters')}">
    ${[['team','Komanda','Team'],['map','Karte','Map'],['player','Spēlētājs','Player'],['ability','Spēja','Ability'],['side','Puse','Side'],['time','Laiks','Time window']].map(([id,a,b])=>'<label>'+tr(a,b)+'<select id="'+id+'"></select></label>').join('')}
    <button id="reset" title="${tr('Sākuma izvēle','Reset filters')}" aria-label="${tr('Sākuma izvēle','Reset filters')}">${ico('reset')}</button>
   </section>
+  <section id="extra" hidden></section>
   <section id="mainView">
    <section id="comparison" hidden aria-label="${tr('Salīdzināmās spēles','Game comparison')}">
     <div class="compareHead"><h2>${ico('compare')}<span id="studyName"></span></h2>
     <span id="studySummary" aria-live="polite"></span></div>
     <div id="gameList"></div>
+    <section id="lateRead" hidden aria-live="polite"></section>
     <div class="studyWarnings"><span id="smallNote" hidden></span><span id="patchNote" hidden></span>
      <span id="slideHint" hidden>${tr('Velc, lai skatītu citas spēles →','Swipe to see more games →')}</span>
     </div>
@@ -108,12 +168,13 @@ function setup(){
    <div class="scroll"><table><thead><tr>${[tr('Spēle','Match'),tr('Raunds','Round'),tr('Atlasītā zona','Selected zone'),tr('Lietošanas brīdis un pozīcija','Time and cast coordinates'),''].map(t=>'<th>'+t+'</th>').join('')}</tr></thead><tbody id="records"></tbody></table></div>
    <div class="cardbar"><button id="earlier">${ico('left')}${tr('Atpakaļ','Previous')}</button><span id="page"></span><button id="later">${tr('Tālāk','Next')}${ico('right')}</button></div>
   </section>
-  <footer><span id="foot"></span><span>TACTICAL VISION &nbsp; / &nbsp; 0.3.1</span></footer>
+  <footer><span id="foot"></span><span>TACTICAL VISION &nbsp; / &nbsp; 0.6.0</span></footer>
  </main>
  <dialog id="modal" aria-labelledby="modalHeading"><div class="cardbar"><h2 id="modalHeading"></h2><button id="close" aria-label="${tr('Aizvērt','Close')}">${ico('close')}</button></div><div id="body"></div></dialog>`;
  click('#lang',()=>{lv=!lv;const u=new URL(location.href);u.searchParams.set('lang',lv?'lv':'en');if(location.protocol==='http:')history.replaceState(null,'',u);setup()});
  click('#how',method);click('#open',manage);click('#close',()=>$('#modal').close());
- click('#export',brief);
+ click('#export',brief);click('#prep',()=>jumpPanel('prep'));click('#board',()=>jumpPanel('board'));
+ click('#replay',()=>jumpPanel('replay'));click('#selfScout',()=>jumpPanel('self'));click('#sheet',()=>jumpPanel('brief'));
  click('#reset',()=>{density=true;contextOn=true;overlay=true;selectedGame=null;applyPattern(leaders[0]?.filter||{})});
  click('#reference',()=>{overlay=!overlay;plot()});
  click('#zoom',()=>{zoom=!zoom;plot()});
@@ -126,7 +187,7 @@ function setup(){
   $('#context').hidden=false;
  }
  click('#scout',()=>switchComparison(false));click('#compare',()=>switchComparison(true));click('#back',showScout);
- click('#log',()=>{view='log';page=Math.max(0,Math.floor(chosen/per));render()});
+ click('#log',()=>{leaveExtra();view='log';page=Math.max(0,Math.floor(chosen/per));render()});
  click('#heat',()=>{density=true;plot()});click('#dots',()=>{density=false;plot()});
  click('#exception',()=>{
   let idx=result.rounds.findIndex((r,i)=>i>chosen&&!r.match);
@@ -148,13 +209,13 @@ function setup(){
  for(const name of ['team','map','player','ability','side','time']){
   $('#'+name).onchange=e=>{
    if(name==='time')mode=Number(e.target.value);else filter[name]=e.target.value;
-   manualZone=false;filter.zone=null;selectedGame=null;chosen=-1;focus=false;zoom=false;page=0;update();
+   pinned=null;manualZone=false;filter.zone=null;selectedGame=null;chosen=-1;focus=false;zoom=false;page=0;update();
   };
  }
  update();
 }
 function applyPattern(f){
- manualZone=false;filter={...f};mode=1;chosen=-1;view='scout';focus=false;zoom=false;page=0;
+ pinned=null;manualZone=false;filter={...f};mode=1;chosen=-1;view='scout';focus=false;zoom=false;page=0;
  if($('#modal').open)$('#modal').close();
  update();
 }
@@ -178,9 +239,10 @@ function explore(){
 }
 function showScout(){view='scout';render()}
 function switchComparison(enable){
+ leaveExtra();
  if(enable===comparing){showScout();return}
  if(!manualZone&&!privateView)filter.zone=null;
- comparing=enable;selectedGame=null;overlay=true;focus=false;chosen=-1;page=0;view='scout';
+ pinned=null;comparing=enable;selectedGame=null;overlay=true;focus=false;chosen=-1;page=0;view='scout';
  if(location.protocol==='http:'){
   const u=new URL(location.href);
   if(comparing)u.searchParams.set('view','compare');else u.searchParams.delete('view');
@@ -191,7 +253,7 @@ function switchComparison(enable){
 function chooseGame(i){
  const entry=study.entries[i];
  if(!entry?.sample.total)return;
- selectedGame=entry;result=entry.sample;
+ pinned=null;selectedGame=entry;result=entry.sample;
  chosen=Math.max(0,result.rounds.findIndex(r=>r.match));page=0;focus=false;
  render();
  const current=$('#gameList [aria-pressed=true]');
@@ -288,14 +350,19 @@ function refreshComparison(){
 const mapNow=()=>data.maps.find(m=>m.name===filter.map);
 const activeZone=()=>mapNow().zones.find(z=>z.name===filter.zone);
 let page=0;const per=15;
-function update(){
+function syncOptions(){
  let pool=data.rounds;
- for(const k of ['team','map','player','ability','side']){
+ // Self-scout chooses a side for the full team, before any hidden player filters.
+ const order=(panel==='self'||panel==='prep')?['team','map','side','player','ability']:['team','map','player','ability','side'];
+ for(const k of order){
   const values=[...new Set(pool.map(r=>r[k]))];
   if(!values.includes(filter[k]))filter[k]=values[0];
   const el=$('#'+k);el.replaceChildren(...values.map(t=>new Option(k==='side'?side(t):t,t)));el.value=filter[k];
   pool=pool.filter(r=>r[k]===filter[k]);
  }
+}
+function update(){
+ syncOptions();
  $('#time').replaceChildren(...modes.map((m,i)=>new Option(period(i),String(i))));
  $('#time').value=mode;
  [filter.from,filter.to]=modes[mode];
@@ -307,8 +374,8 @@ function update(){
  if(chosen<0)focus=false;
  render();
 }
-function selectZone(z){manualZone=true;filter.zone=z;if(!focus)chosen=-1;focus=false;page=0;update()}
-function selectRound(i){if(i>=0&&i<result.total){chosen=i;render()}}
+function selectZone(z){pinned=null;manualZone=true;filter.zone=z;if(!focus)chosen=-1;focus=false;page=0;update()}
+function selectRound(i){if(i>=0&&i<result.total){chosen=i;pinned=result.rounds[i];render()}}
 function press(q,on){$(q).setAttribute('aria-pressed',String(on))}
 function plot(){
  press('#heat',density);press('#dots',!density);
@@ -353,7 +420,62 @@ function cue(){
  const suggestion=privateView?preparation(result,filter,lv):'';
  return suggestion?suggestion+' '+tr('Apstiprini citā spēlē.','Verify in a second game.'):o.note;
 }
+function addBoardOutput(extra,state){
+ const overlay=element('div','tv-out');
+ overlay.append(element('span','badge',sourceLabel()));
+ extra.querySelector('.tb-head').append(overlay);
+ if(privateView)return;
+ const btn=choice(tr('Plāna PDF','Plan PDF'),()=>window.print(),'outline');btn.id='planPdf';overlay.append(btn);
+ const caption=element('div','tv-plan-notes');
+ const refresh=()=>{
+  const text=(state.notes||'').trim();
+  caption.replaceChildren(element('b','',tr('Komandas piezīmes','Team notes')),document.createTextNode(text||'___________________________________________________'));
+ };
+ extra.querySelector('.tb').append(caption);
+ extra.querySelector('.tb-notes textarea').addEventListener('input',refresh);refresh();
+}
+function extraView(){
+ const group=panel==='self'||panel==='prep',extra=$('#extra');
+ extra.hidden=!panel;extra.replaceChildren();
+ const prep=panel==='prep',board=panel==='board';
+ $('#perspective').textContent=panel==='self'?tr('Pašu analīze','Self-scouting'):prep?tr('Pirmās 20 sekundes','First 20 seconds'):tr('Pretinieku izpēte','Opponent scouting');
+ $('.filters').classList.toggle('team-mode',group);
+ $('.filters').hidden=!!panel&&!group;
+ $('.headline').hidden=!!panel&&!group;
+ $('#sheet').hidden=privateView||!!panel;
+ press('#selfScout',panel==='self');press('#prep',prep);press('#board',board);press('#replay',panel==='replay');
+ const label=sourceLabel();$('#source').textContent=label;
+ $('#foot').textContent=privateView?tr('GRID · Tikai šajā datorā','GRID · Local only'):original()?tr('Simulēti dati','Simulated data'):tr('Lokāls imports','Local import');
+ if(!panel)return;
+ for(const id of ['#mainView','#logView','#explore','#export'])$(id).hidden=true;
+ for(const id of ['#compare','#scout','#log'])press(id,false);
+ if(group){
+   $('#pageTitle').textContent=prep?tr('Spēles plāns','Match prep'):tr('Komandas paradumi','Team tendencies');
+   const profiles=pregameProfiles(data,comparisons,filter,privateView);
+   if(prep){
+    const active=profiles.find(h=>h.player===filter.player&&h.ability===filter.ability)??profiles[0];
+    prepPanel(extra,{profiles,filter,lv,privateView,sourceLabel:label,
+      select:h=>{setProfile(h);update()},open:(h,where)=>openHabit(h,where),state:active?boardFor(active):null});
+   }else selfPanel(extra,{data,filter,lv,demo:original(),inspect:openHabit,habits:profiles.filter(h=>h.total)});
+   return;
+ }
+ const currentStudy=study||compareGames(data,comparisons,filter,privateView);
+ if(board){
+   const state=boardFor(filter);
+   if(state.map&&state.chosenZone!==filter.zone)state.zone=filter.zone;
+   state.chosenZone=filter.zone;
+   const allData=privateView?{...data,rounds:[data,...comparisons].flatMap(d=>d.rounds)}:data;
+   stopReplay=mountBoard(extra,{data,allData,filter:{...filter},lv,demo:original(),privateView,study:currentStudy,state,onPick:boardRound});
+   addBoardOutput(extra,state);
+ }else if(panel==='replay'){
+   const source=original()?{...data,replayRounds:demoOpposition(data)}:privateView?{...data,rounds:[data,...comparisons].flatMap(d=>d.rounds)}:data;
+   stopReplay=mountReplay(extra,{data:source,filter:{...filter},study:currentStudy,lv,demo:original(),privateView,selected:pinned,onSelect:r=>{pinned=r},onClose:()=>jumpPanel('')});
+ }else if(panel==='brief'&&!privateView)coachSheet(extra,{data,study:currentStudy,filter,lv,demo:original(),map:mapNow(),source:label,side:side(filter.side),period:period(mode),onClose:()=>jumpPanel(beforeSheet),selected:pinned});
+}
 function render(){
+ if(stopReplay){stopReplay();stopReplay=null}
+ extraView();
+ if(panel)return;
  $('#pageTitle').textContent=comparing?tr('Salīdzinājums pa spēlēm','Game comparison'):tr('Spēju izmantošana','Ability patterns');
  $('#export').hidden=privateView||comparing;
  $('#mainView').classList.toggle('comparing',comparing);
@@ -364,6 +486,7 @@ function render(){
  $('#mainView').hidden=view!=='scout';$('#logView').hidden=view!=='log';
  if(view==='log'){log();return}
  showComparison();
+ if(comparing)latePanel($('#lateRead'),{study,filter,lv,pick:pickLate,play:()=>jumpPanel('replay')});
  $('#mapTitle').textContent=filter.map+(focus&&result.rounds[chosen]?'  ·  '+roundKey(result.rounds[chosen]):selectedGame?.id?'  ·  '+selectedGame.id:'');
  $('#mapType').textContent=focus&&result.rounds[chosen]?status(result.rounds[chosen]):original()?tr('Shematiska karte','Schematic map'):tr('Spēlētāja pozīcija · mērķis nav zināms','Player position · target unknown');
  $('#zones').replaceChildren(...mapNow().zones.map(z=>{
@@ -426,7 +549,7 @@ function log(){
  page=Math.max(0,Math.min(page,last));
  for(const [j,row] of result.rounds.slice(page*per,(page+1)*per).entries()){
    const line=element('tr'),action=element('td');
-   action.append(choice(tr('Kartē →','Locate →'),()=>{chosen=page*per+j;focus=true;zoom=false;showScout();$('#mainView').scrollIntoView({block:'start'})},'locate'));
+   action.append(choice(tr('Kartē →','Locate →'),()=>{chosen=page*per+j;pinned=result.rounds[chosen];focus=true;zoom=false;showScout();$('#mainView').scrollIntoView({block:'start'})},'locate'));
    line.append(element('td','',row.matchId),element('td','','R'+row.round),element('td',row.match?'highlight':'',status(row)),element('td','',row.hits.map(coords).join('   /   ')||'—'),action);tbody.append(line);
  }
  $('#page').textContent=(page+1)+' / '+(last+1);$('#earlier').disabled=page===0;$('#later').disabled=page===last;
@@ -485,10 +608,21 @@ function method(){
  'Pirmajās 20 sekundēs katru raundu ieskaita vienreiz pēc pirmās aktivizēšanas izvēlētajā aplī. Piecu sekunžu intervāla sākumu ieskaita, beigas neieskaita. Joslas rāda daļu no visiem derīgajiem spēles raundiem atlasē, arī tiem, kuros spēju nelietoja vai lietoja tikai citviet. Aktivizēšanas vieta neatklāj spējas galamērķi vai iedarbību.',
  'Each round counts once, at the first cast from inside the circle during the opening 20 seconds. Each five-second interval includes its start and excludes its end. Bars use all valid filtered rounds in each game, including rounds without casts or with casts elsewhere only. The cast origin does not tell us where the ability landed or what effect it had.')]);
  if(!privateView)sections.push([tr('Spēļu secība','Game order'),tr('Sākotnējo zonu nosaka pirmā atbilstošā spēle failā. Katrai nākamajai spēlei pieņem atsevišķu sēriju. Pārbaudi identitātes un noņem dublikātus pirms importa.','The first matching game in file order is the reference. Each subsequent match ID is treated as a separate series. Verify identities and deduplicate before importing.')]);
+ sections.push([tr('Vēlā aktivizācija','Late activation'),tr(
+ 'Tikai salīdzinājuma spēlēs un tikai 0–20 s logā. Izslēdz raundus ar lietojumu aplī pirmajās 5 sekundēs. No atlikušajiem saskaita tos ar lietojumu aplī no 5 s līdz 20 s, 20 s neieskaitot. Ieteikumam vajag vismaz 10 šādus sākotnēji klusus raundus no vismaz divām papildu sērijām. Pie 50% vai vairāk iesakām atkārtotu pārbaudi.',
+ 'Only in the 0–20 s view. Leave out the reference game. Among valid rounds with no cast from the circle in the first 5 seconds, count those with one from 5 s up to but excluding 20 s. We suggest a recheck at 50% or above, with at least ten initially quiet rounds across two or more other series. This is a practice rule.')]);
+ sections.push([tr('Divi raundi','Replay'),tr('Punkti parāda spēlētāju pozīcijas aktivizācijas brīdī. Demo pretējās puses notikumi ir simulēti tikai atskaņošanai. Importētām spēlēm attēlo tikai failā iekļautos notikumus.','Dots mark cast origins. In the demo the opposing events are staged for replay only. Imported games show only events supplied in the file.')]);
+ sections.push([tr('Treniņa plāns','Rehearsal'),tr(
+  'Izvēlies spēlētāja numuru un atzīmē punktus. Pārvieto kursoru ar bulttaustiņiem, izmanto Enter punktam un [ vai ] punkta izvēlei. Ar + un − maini laiku. Maršruti ir trenera zīmējums. Programma nepārbauda sienas, kustības ātrumu vai trāpījumus.',
+  'Choose a player number and mark points. Use arrows to move, Enter to add a point, [ or ] to select one and + or − to adjust timing. Routes are coach sketches. The board does not check walls, movement speed or hits.')]);
+ sections.push([tr('Plānu glabāšana','Plan storage'),tr(
+  'Bibliotēkā ir izvēlētās kartes, komandas, puses, spēlētāja un spējas plāni. Demonstrācijā tie glabājas pārlūkā, ja pieejama krātuve. Importētajos un privātajos datos plāni pazūd, pārlādējot lapu vai mainot datu kopu.',
+  'The library follows the selected map, team, side, player and ability. Demo saves use browser storage when available. Plans for imports and private data disappear on reload or dataset replacement.')]);
  for(const [title,txt] of sections)b.append(element('h3','',title),element('p','',txt));
 }
 function reset(d){
- manualZone=false;selectedGame=null;data=d;zoom=false;filter={};mode=1;chosen=-1;view='scout';focus=false;page=0;density=true;$('#modal').close();update();
+ leaveExtra();
+ pinned=null;boards.clear();manualZone=false;selectedGame=null;data=d;zoom=false;filter={};mode=1;chosen=-1;view='scout';focus=false;page=0;density=true;$('#modal').close();update();
 }
 function manage(){
  const b=dialog(tr('Datu avots','Data source'));
@@ -527,7 +661,9 @@ async function start(){
    patches=(report.comparisons||[]).map(item=>item.patchByMap||[]);
    screening=report.screening;
    leaders=patterns(data,Number.MAX_SAFE_INTEGER);
-   filter={...leaders[0]?.filter};
+   // For match preparation prefer a reference pattern with another eligible series.
+   const compatible=(initial==='prep'||initial==='board')&&leaders.find(({filter:f})=>compareGames(data,comparisons,f,true).total>0);
+   filter={...(compatible||leaders[0])?.filter};
   }catch{
    $('#app').replaceChildren(element('p','loadError',tr('Neizdevās nolasīt lokālos GRID datus. Pārbaudi vietējo serveri un pārlādē lapu.','Local GRID data unavailable. Check the local server and reload.')));
    return;

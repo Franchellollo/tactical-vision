@@ -29,6 +29,12 @@ The overall rate stayed at **8/12**. The four bar heights stayed at **3, 2, 2, 1
 
 A coach uses the chart to choose a round. That turned out to be the most useful thing to test. These results establish agreement on the simulated data. They cannot predict how a real opponent will play.
 
+## A second test with the same percentage in 0.4.0
+
+For the later-activation test we replaced S02 R12 with S02 R11 in memory. The total stayed at 12/19, but the latter activation was at B Hall. The independent Python check rejected the substitution. It also checked both input orders for a player who first appears in a different game. See [the PyCharm record](JETBRAINS.md) and [the executable tests](tools/timing/src/test_opening_audit.py).
+
+Codex assisted with the implementation, tests, demonstration editing and documentation. The [0.6.0 demonstration](https://youtu.be/mGXRi_V_QwU) uses simulated matches, English Kokoro narration and original music. Whisper checked the spoken words against the script. The analytical results are computed by the application and checked with separate Python code.
+
 ## Reproduce the experiment
 
 Use Python 3.12 and Node.js 24 from the repository root. Run the snippet in a Python session. It reads only the built-in simulation. The PyCharm configuration, inspection commands and limitations are documented in `JETBRAINS.md`.
@@ -63,4 +69,36 @@ except AssertionError as issue:
 else:
     raise RuntimeError("The incorrect round assignment went undetected")
 print("Unchanged views checked again:", compare(baseline))
+```
+
+
+## Reproduce the late round check
+
+The 0.6.0 release check repeated this experiment. Run the snippet from the repository root with Python 3.12 and Node 24. It changes only an in-memory copy of the synthetic report.
+
+```python
+import json
+import subprocess
+import sys
+from copy import deepcopy
+
+sys.path.insert(0, "tools/timing/src")
+from opening_audit import compare_studies
+
+baseline = json.loads(subprocess.check_output(["node", "tools/timing/probe.mjs"]))
+assert compare_studies(baseline) == 96
+trial = deepcopy(baseline)
+key = ["Foundry", "Northstar", "Vesper", "Tripwire", "defense", "A Gate"]
+result = next(s["result"] for s in trial["studies"] if s["key"] == key)
+slot = result["examples"].index(["S02", 12])
+result["examples"][slot] = ["S02", 11]
+assert (result["late"], result["quiet"], result["rate"]) == (12, 19, 63)
+try:
+    compare_studies(trial)
+except AssertionError as issue:
+    if "Conditional evidence mismatch" not in str(issue):
+        raise
+    print("PASS | caught the wrong round at 63%")
+else:
+    raise RuntimeError("The incorrect example went undetected")
 ```

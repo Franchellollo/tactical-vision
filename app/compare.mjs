@@ -40,8 +40,12 @@ export function compareGames(baseline, additional, filter, privateView=false) {
   const games=new Map();
   if(agrees)for(const r of source.rounds){
    if(r.map!==map.name)continue;
+   // For imports, create each game only at its first matching observation.
+   // Preserve missing games in private mode for the series coverage report.
+   const match=fields.every(k=>r[k]===filter[k]);
+   if(!match&&!privateView)continue;
    if(!games.has(r.matchId))games.set(r.matchId,[]);
-   if(fields.every(k=>r[k]===filter[k]))games.get(r.matchId).push(r);
+   if(match)games.get(r.matchId).push(r);
   }
   // Imported/synthetic files can contain many independent rosters on one
   // map. Only count the games for the requested lineup in those files.

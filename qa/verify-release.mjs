@@ -11,10 +11,10 @@ const sha=b=>createHash('sha256').update(b).digest('hex');
 const guard=ok=>{if(!ok)throw Error('Release check failed')};
 async function run(){
  const html=await fs.readFile(new URL('docs/index.html',root),'utf8');
- guard(html.includes("connect-src 'none'")&&html.includes('data-release="0.3.1"'));
+ guard(html.includes("connect-src 'none'")&&html.includes('data-release="0.6.0"'));
  guard(!/<meta\s+name=["']local-pilot/i.test(html));
  guard(!/(Tactical-Vision-private|provenance\.json|events\.jsonl|abilities\.jsonl|[a-z]:[\\/](?:Users|ChatGPT)|https?:\/\/(?!www\.w3\.org))/i.test(html));
- const files=['coach.mjs','main.css','index.html','main.mjs','scouting.mjs','compare.mjs','metrics.mjs','demo.mjs','map.mjs','mark.svg'];
+ const files=['coach.mjs','board.mjs','board.css','rehearsal.mjs','rehearsal.css','playbook.mjs','playbook.css','pregame.mjs','pregame.css','review.mjs','review.css','replay.mjs','replay.css','insights.mjs','main.css','index.html','main.mjs','scouting.mjs','compare.mjs','metrics.mjs','demo.mjs','map.mjs','mark.svg'];
  const app=await fs.readdir(new URL('app/',root));
  guard(app.length===files.length&&app.every(f=>files.includes(f)));
  const demo=validate(example());

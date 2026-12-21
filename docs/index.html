@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-release="0.3.1">
+<html lang="en" data-release="0.6.0">
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
@@ -275,7 +275,419 @@ nav{gap:clamp(4px,1.3vw,20px)}
 .timingNote,#timingHint{color:var(--less);font-size:12px;overflow-wrap:anywhere}#timingHint{margin-top:5px}
 @media(max-width:900px){#openingTiming{margin-bottom:0}}
 @media(max-width:360px){#timingBins{gap:4px}.timingBin{padding:6px 2px}.timingBin span,.timingBin b{font-size:11px}}
+
+/* Review workspace */
+.bar{gap:clamp(16px,4.5vw,76px)}nav{gap:clamp(5px,1.35vw,22px)}.util{gap:7px}#how{padding:7px;color:var(--less)}.headActions{gap:12px}
+#extra{overflow-wrap:anywhere}
+#lateRead{margin:14px 0 0;background:linear-gradient(112deg,#123933,#10282d 40%,#10232d);border:1px solid #2e5a56;border-radius:12px;display:grid;grid-template-columns:119px minmax(0,1fr) auto;align-items:center;gap:14px 21px;padding:17px 22px;overflow-wrap:anywhere}
+.lab-tag{color:var(--mint);font-size:11px;letter-spacing:1.55px;font-weight:720;text-transform:uppercase}
+.late-score{border-right:1px solid #366360}.late-score .lab-tag{letter-spacing:1px;font-size:10px}
+.late-score strong{display:block;color:var(--mint);font-size:42px;font-variant-numeric:tabular-nums;letter-spacing:-1.6px;line-height:1.16}
+.late-text b{font-size:16px;letter-spacing:-.2px}.late-text p{color:#d5e6e6;font-size:14px;margin:2px 0}.late-text small{color:#9cbabc;font-size:12px}
+.late-actions{display:flex;flex-direction:column;gap:6px}.late-actions button{min-height:31px;padding:6px 13px;font-size:13px}
+.late-rows{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1;border-top:1px solid #37635e;padding-top:13px}
+.late-round{border:1px solid #32625e;color:#b9fae7;background:#133735;font:13px var(--mono)}.late-round:hover{background:#21514a}
+.late-proof{grid-column:1/-1;border-top:1px solid #37635e;padding-top:10px;display:grid;grid-template-columns:1fr auto;gap:8px 18px;font-size:13px;color:#c0d8d8}
+.late-summary{display:flex;gap:4px 14px;align-items:baseline;flex-wrap:wrap}
+.late-grade{color:var(--mint)}
+#lateRead:is([data-strength=limited],[data-strength=mixed]) :is(.late-grade,.late-score strong){color:var(--gold)}
+.late-series{grid-column:1/-1;display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.late-split{border-radius:6px;padding:8px 12px;background:#0d2028;flex:1 1 173px;max-width:300px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:baseline}
+.late-split b{color:#eaf3f7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.late-split span{font-variant-numeric:tabular-nums}
+.late-split progress{grid-column:1/-1;height:5px;width:100%;margin:0}
+.late-rules{grid-column:2;grid-row:1;color:#c0d8d8}
+.late-rules summary{cursor:pointer;color:var(--mint);font-weight:600}
+.late-rules[open]{grid-column:1/-1;grid-row:auto}
+.late-rules p{margin-top:5px;max-width:95ch}
+.team-mode.filters{grid-template-columns:repeat(3,minmax(0,1fr)) 50px}
+.team-mode label:nth-child(3),.team-mode label:nth-child(4),.team-mode label:nth-child(6){display:none}
+.team-mode label:nth-child(5),.team-mode #reset{grid-column:auto;grid-row:auto}
+.self-header{margin:26px 0 20px}.self-header h2{font-size:23px;margin:6px 0 3px;letter-spacing:-.7px}.self-header p,.self-empty,.habit-note,.habit-list small,.habit-proof small{color:var(--less)}
+.self-grid{display:grid;grid-template-columns:minmax(320px, .84fr) minmax(0,1.35fr);gap:18px}
+.habit-detail,.habit-list{padding:24px}.habit-list>small{display:block;margin:4px 0 17px}
+.habit-buttons{max-height:452px;overflow-y:auto;scrollbar-width:thin}
+.habit-row{width:100%;display:grid;grid-template-columns:1fr auto;text-align:left;gap:10px;padding:14px;margin-bottom:6px;background:#15222f;border:1px solid #253443;border-radius:10px}
+.habit-row[aria-pressed=true]{background:#153633;border-color:#427f70;color:var(--mint)}.habit-row b{font-size:16px}.habit-row small{display:block;font:13px var(--mono);margin-top:5px}
+.habit-row .habit-pct{font-size:25px;letter-spacing:-.7px}.habit-row progress{grid-column:1/-1;width:100%;height:5px}
+.habit-note{font-size:12px;margin:12px 0 0}.habit-head,.habit-proof{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.habit-head h2{font-size:20px;margin-top:3px}.habit-head strong{font-size:39px;letter-spacing:-1px;color:var(--mint)}
+.habit-proof{margin:12px 0;background:#0d1620;padding:12px 16px;border-radius:9px}.habit-proof strong,.habit-proof small{display:block}
+.habit-proof strong{font:600 19px var(--mono)}.habit-map,.sheet-map{background:#0b141e;border-radius:10px;overflow:hidden}
+.habit-map svg,.sheet-map svg{width:100%;height:auto;max-height:264px;display:block;pointer-events:none}
+.habit-detail h3{margin-top:16px}.habit-detail p{color:#dce7f1;margin:7px 0 12px}.habit-detail button{padding:8px 18px}
+.paper-tools{display:flex;align-items:center;justify-content:space-between;margin:18px auto;max-width:960px;gap:6px}
+.paper{max-width:960px;margin:0 auto 25px;background:#f8fafc;border-radius:14px;color:#152637;padding:clamp(18px,3vw,39px);overflow-wrap:anywhere}
+.sheet-mast,.sheet-row,.sheet-numbers>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sheet-mast{color:#14665c;border-bottom:2px solid #157c69;font-size:12px;padding-bottom:13px;letter-spacing:1.45px;text-transform:uppercase}
+.sheet-mast span{font-weight:600;letter-spacing:.6px;text-align:right}.paper h2{font-size:30px;letter-spacing:-1px;margin:17px 0 0;display:block}
+.paper p{color:#354d5e}.sheet-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:25px;margin:22px 0 16px}
+.sheet-numbers>div,.sheet-row{padding:10px 0;border-bottom:1px solid #cdd9e0;font-size:14px}
+.sheet-numbers b{font:700 16px var(--mono);white-space:nowrap}.paper small{display:block;color:#546879;font-size:12px;margin-top:10px}
+.sheet-call{background:#e2f4ee;padding:16px 21px;border-left:4px solid #198c74;border-radius:0 10px 10px 0;margin:18px 0 24px}
+.paper h3{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#126957;margin-bottom:7px}
+.sheet-call:is([data-strength=limited],[data-strength=mixed]){background:#fff2dc;border-color:#b97610}
+.sheet-call:is([data-strength=limited],[data-strength=mixed]) h3{color:#835408}
+.sheet-split{font-weight:600;font-variant-numeric:tabular-nums}
+.sheet-call b{font-size:17px}.sheet-call p{font-size:14px;margin-top:4px}
+.sheet-row{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr}.sheet-row b{font-family:var(--mono)}.sheet-end{padding-top:6px}
+@media(max-width:1110px){
+ .bar{gap:15px}nav{gap:4px}nav button{padding:0 8px}#lateRead{grid-template-columns:98px minmax(0,1fr) auto;gap:14px;padding:15px}
+ .habit-list,.habit-detail{padding:16px}
+}
+@media(max-width:960px){
+ .bar{gap:6px}.util{gap:0}nav button .icon{display:none}.brand{font-size:17px}.brand img{width:32px}.util button{padding:7px}
+ .headActions{gap:8px}.self-grid{grid-template-columns:minmax(260px,.8fr) minmax(0,1fr);gap:12px}
+ .habit-head h2{font-size:17px}.habit-proof{gap:5px;padding:10px}.habit-proof small{font-size:11px}
+}
+@media(max-width:800px){
+ .bar{flex-wrap:wrap;gap:3px;padding-top:10px}nav{order:3;flex:1 0 100%;justify-content:space-between;gap:2px}nav button{height:44px;font-size:14px;padding:0 7px}
+ #lateRead{grid-template-columns:100px minmax(0,1fr)}.late-actions{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.late-actions button{flex:1 1 auto}
+ .self-grid{display:flex;flex-direction:column}.habit-buttons{max-height:215px}.habit-head strong{font-size:32px}
+ .sheet-layout{gap:15px}.sheet-numbers>div{font-size:13px;padding:7px 0}.sheet-numbers b{font-size:14px}
+}
+@media screen and (max-width:620px){
+ .headActions{justify-content:flex-start}.headActions .badge{margin-right:auto}.headActions button{padding:6px 9px;font-size:12px}
+ nav button{padding:0 4px;font-size:12px}#lateRead{padding:13px;grid-template-columns:1fr;gap:9px}
+ .late-score{display:flex;align-items:center;gap:12px;border:0}.late-score strong{font-size:31px;order:-1}
+ .late-text b{font-size:15px}.late-text p{font-size:13px}.late-actions button{font-size:12px;padding:7px}
+ .late-proof{grid-template-columns:minmax(0,1fr);gap:8px;font-size:12px}
+ .late-rules{grid-column:1;grid-row:auto}.late-split{max-width:none;flex-basis:160px}.late-split b{white-space:normal}
+ .sheet-layout{grid-template-columns:1fr}.paper h2{font-size:22px}.sheet-mast{font-size:10px}.sheet-row{font-size:12px}
+ .self-header h2{font-size:20px}.self-header p{font-size:14px}.team-mode.filters{grid-template-columns:repeat(3,minmax(0,1fr)) 32px}
+}
+@media(max-width:470px){
+ .headActions .badge{flex-basis:100%}nav button{font-size:11px;padding:0 2px;white-space:normal;line-height:1.2;max-width:24%}
+ .team-mode.filters label{font-size:9px;letter-spacing:.1px}
+}
+@page{size:A4 portrait;margin:13mm}
+@media print{
+ :root{color-scheme:light}body{background:white}
+ body:has(.paper) :is(header,footer,.paper-tools,.headline,.filters,#mainView,#logView,#explore){display:none!important}
+ .page{width:100%}.paper{font-size:10pt;padding:0;margin:0;max-width:none;border-radius:0;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .paper h2{font-size:19pt;line-height:1.15}.sheet-row,.sheet-numbers>div,.sheet-call p{font-size:9pt;line-height:1.32}
+ .sheet-map svg{max-height:205px}.paper small{font-size:8pt}.sheet-call{margin:14px 0;padding:10px 16px}
+ .sheet-call b,.sheet-numbers b{font-size:11pt}.sheet-layout{gap:14px;margin:15px 0}
+}
+.sheet-bars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sheet-bars>div{background:#e8eff4;border-radius:6px;padding:12px;display:grid;gap:8px;grid-template-columns:1fr auto;align-items:center}
+.sheet-bars span{font-size:13px;font-weight:600}.sheet-bars b{font:700 14px var(--mono)}.sheet-bars progress{grid-column:1/-1;width:100%;height:7px}.sheet-bars progress::-webkit-progress-bar{background:#c9d6dc}.sheet-bars progress::-webkit-progress-value{background:#19836e}
+.sheet-row.sheet-titles{padding:6px 0;color:#516375;font-size:12px;font-weight:600}
+@media print{
+ .sheet-layout{margin:14px 0}.sheet-bars>div{padding:9px;min-width:0}.sheet-bars span,.sheet-bars b{font-size:12px}
+ .sheet-row,.sheet-numbers>div{padding:8px 0}.sheet-mast{padding:8px 0}
+ .sheet-row.sheet-titles{font-size:9pt}.paper h2{margin-top:14px}.paper small{font-size:9pt}
+ .paper h3{margin-bottom:7px}.sheet-end{border-top:2px solid #198c74;margin-top:12px!important;padding-top:8px}
+ .sheet-call,.sheet-layout,.sheet-row{break-inside:avoid}
+}
+@media screen and (max-width:760px){.sheet-bars{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet-bars>div{padding:8px}.sheet-bars b,.sheet-bars span{font-size:11px}}
+
+/* Synchronized round replay */
+.rp-view{--rp-border:#293d4d;--rp-surface:#101d29;--rp-subtle:#a7bacb;min-width:0;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;scroll-margin-top:12px}
+.rp-head,.rp-top,.rp-key,.rp-controls,.rp-transport,.rp-listhead,.rp-reading,.rp-range{display:flex;align-items:center}
+.rp-head{gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.rp-head h2{color:var(--ink);font-size:19px}
+.rp-who{font-size:13px;color:var(--rp-subtle);flex:1;min-width:min(100%,160px)}
+.rp-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+.rp-board,.rp-controls,.rp-list{background:var(--rp-surface);border:1px solid var(--rp-border);border-radius:13px;overflow:hidden;min-width:0}
+.rp-choose,.rp-speed{width:auto;margin:0;font:600 14px var(--mono);letter-spacing:-.3px;padding:4px;max-width:100%;border:1px solid transparent;border-radius:6px;min-height:32px}
+.rp-top{gap:10px;padding:9px 16px;border-bottom:1px solid var(--rp-border)}
+.rp-label{background:#1e4441;border:1px solid #32625c;color:var(--mint);border-radius:6px;text-align:center;line-height:24px;width:26px;flex-shrink:0;font-size:13px}
+.rp-board:nth-child(2) .rp-label{background:#302c46;border-color:#514773;color:#c9b0ff}
+.rp-outcome{font-size:13px;font-weight:600;color:var(--gold);text-overflow:ellipsis;overflow:hidden;white-space:nowrap;margin-left:auto;max-width:60%;flex-shrink:0}
+.rp-outcome.rp-hit{color:var(--mint)}
+.rp-field{position:relative;background:radial-gradient(ellipse at 42% 31%,#1a3644 0,#0a1420 85%);width:100%;overflow:hidden}
+.rp-field svg,.rp-field canvas{display:block;width:100%;aspect-ratio:840/440;pointer-events:none}
+.rp-field canvas{position:absolute;inset:0}
+.rp-field .zone-tag text{font-size:18px}
+.rp-field .zone-tag rect{transform-box:fill-box;transform-origin:center;transform:scale(1.13)}
+.rp-reading{border-top:1px solid var(--rp-border);gap:10px;min-height:39px;padding:8px 16px;color:#d4e4ee;font-size:13px}
+.rp-reading strong{font:600 13px var(--mono);white-space:nowrap}
+.rp-controls{margin-top:13px;gap:22px;padding:12px 20px}
+.rp-transport{gap:6px}
+.rp-icon{border:1px solid #2b4355;background:#162737;color:#c0d2df;padding:0;min-height:34px;width:34px;border-radius:8px}
+.rp-icon:hover{background:#253a50}
+.rp-icon svg{height:19px;width:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#rpClose{margin-left:auto}
+#rpPlay{background:var(--mint);color:#08241f;width:41px;min-height:41px}
+#rpPlay:hover{background:#b4ffe7}
+#rpPlay svg{fill:currentColor;stroke-width:3}
+.rp-speed{padding:3px 4px;margin:0 5px;color:#c1d5e0;font-size:13px}
+.rp-clock{font:600 17px var(--mono);text-align:right;color:var(--mint);min-width:6.5ch;white-space:nowrap}
+.rp-scrub{flex:1;min-width:0;position:relative;margin:0 8px;padding:4px 0}
+.rp-scrub canvas{display:block;width:100%;height:34px;border-radius:4px;background:linear-gradient(to right,#1b3d41 var(--pos),#0b1520 var(--pos))}
+.rp-scrub:before{content:"";position:absolute;left:var(--pos);top:1px;height:40px;width:2px;box-shadow:0 0 10px #76f3cb88;background:var(--mint);pointer-events:none}
+#rpSeek{position:absolute;inset:0 auto auto -8px;width:calc(100% + 16px);height:42px;appearance:none;margin:0;background:transparent;cursor:pointer}
+#rpSeek::-webkit-slider-thumb{appearance:none;width:16px;height:42px;background:var(--mint);clip-path:polygon(5% 0,95% 0,50% 20%,50% 80%,95% 100%,5% 100%,50% 80%,50% 20%)}
+#rpSeek::-moz-range-thumb{width:14px;background:var(--mint);border:0;height:8px}
+.rp-range{justify-content:space-between;margin-top:6px;font:11px var(--mono);color:var(--rp-subtle)}
+.rp-key{gap:8px 22px;flex-wrap:wrap;padding:14px 0;font-size:12px;color:#c5d5e4}
+.rp-team{--rp-color:#77baff}
+.rp-target{--rp-color:var(--mint)}
+.rp-rival{--rp-color:#ff967e}
+.rp-key span:before,.rp-event:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--rp-color);margin-right:9px}
+.rp-key .rp-target:before,.rp-event.rp-target:before{outline:1px solid var(--mint);outline-offset:2px;margin-left:3px}
+.rp-key .rp-rival:before,.rp-event.rp-rival:before{border-radius:1px;transform:rotate(45deg)}
+.rp-list{align-self:start;padding:4px 10px 8px}
+.rp-listhead{gap:7px;min-height:34px;color:var(--rp-subtle);font-size:12px;padding:0 5px}
+.rp-listhead b{font:600 12px var(--mono);color:#c8d7e5;margin-right:auto}
+.rp-listhead button{font-size:15px;min-height:24px;padding:1px 5px}
+.rp-event{display:grid;width:100%;min-height:33px;padding:6px 8px;grid-template-columns:12px 60px minmax(0,1fr) minmax(0,.6fr);text-align:left;gap:7px;align-items:center;font-size:13px;font-weight:500;line-height:1.3}
+.rp-event span{overflow-wrap:anywhere}
+.rp-event b{font:13px var(--mono);color:var(--rp-color)}
+.rp-event small{font-size:12px;text-align:right;color:var(--rp-subtle)}
+.rp-event[aria-current]{background:#1d3344;border-color:#314a5e}
+.rp-note{font-size:12px;color:var(--rp-subtle);margin:12px 0 18px}
+@media(max-width:900px){.rp-controls{gap:12px;padding:11px 14px}.rp-pair{gap:10px}.rp-top{gap:5px;padding:8px 11px}}
+@media(max-width:760px){.rp-controls{flex-wrap:wrap;justify-content:center;gap:9px}.rp-scrub{flex:1 0 calc(100% - 20px);max-width:calc(100% - 16px)}.rp-head{gap:6px}.rp-who{flex-basis:100%;order:3}.rp-top{padding:6px 9px}.rp-reading{min-height:30px;padding:6px 10px}.rp-field .zone-tag text{font-size:21px}.rp-field .zone-tag rect{transform:scale(1.32)}}
+@media(max-width:410px){.rp-transport{gap:3px;flex-wrap:wrap;justify-content:center}.rp-clock{font-size:14px}.rp-speed{margin:0}.rp-icon{width:31px}.rp-outcome{font-size:12px;max-width:48%}.rp-controls{padding:8px 5px}.rp-event{padding:6px 3px;font-size:12px;grid-template-columns:12px 52px minmax(0,1fr) minmax(0,.53fr);gap:5px}.rp-range{font-size:10px}.rp-range span:nth-child(even){display:none}.rp-reading{font-size:12px}.rp-choose{font-size:13px}}
+
+/* Opening plan and drawing board */
+.tb{margin:22px 0;overflow-wrap:anywhere;--violet:#c6acff}
+.tb-head,.tb-tools,.tb-key,.tb-fields,.tb-notes{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tb-head{justify-content:space-between;margin-bottom:16px}
+.tb-head h2{font-size:25px;margin:4px 0;letter-spacing:-.7px}
+.tb-head p,.tb-small,.tb-notes small,.tb-key,.tb-hint{color:var(--less);font-size:13px}
+.tb-fields{flex:1 1 415px;max-width:570px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}
+.tb-control{min-width:0;background:var(--card);border:1px solid #334455;border-radius:10px;padding:8px 13px;color:var(--mint);font-size:12px;font-weight:600}
+.tb-control:nth-child(2),.tb-gold{color:var(--gold)}
+.tb-control:nth-child(3),.tb-purple{color:var(--violet)}
+.tb-mint{color:var(--mint)}
+.tb-layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(352px,1fr);gap:16px}
+.tb-map{overflow:hidden;display:flex;flex-direction:column}
+.tb-tools{padding:12px 16px;gap:8px;border-bottom:1px solid var(--line)}
+.tb-tools .switch{margin-right:auto}
+.tb-tools button{font-size:13px;padding:6px 10px}
+.tb-plot{display:block;width:100%;height:auto;max-height:575px;flex:auto;background:radial-gradient(ellipse at 50% 20%,#152532,#0c151f 85%);user-select:none}
+.tb-plot.tb-drawing{cursor:crosshair;touch-action:none}
+.tb-plot.tb-drawing>*{pointer-events:none}
+.tb-plot:focus-visible,.tb-notes textarea:focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
+.tb-key{padding:13px 18px 5px;border-top:1px solid var(--line);font-size:13px;font-weight:600;gap:5px 16px}
+.tb-hint{padding:2px 18px 14px}
+.tb-evidence{display:flex;flex-direction:column;padding:19px 21px;gap:7px;font-variant-numeric:tabular-nums}
+.tb-row{display:grid;grid-template-columns:minmax(0,1fr) auto 57px;align-items:center;gap:4px 9px;margin:7px 0}
+.tb-window{font-size:12px;font-weight:600}.tb-window b{display:block;font:600 16px var(--mono)}
+.tb-row strong{font-size:24px;color:var(--ink);letter-spacing:-.6px}
+.tb-rate{text-align:right;font-size:18px}
+.tb-row progress{grid-column:1/-1;width:100%;height:6px;appearance:none;background:#293846;border:0;border-radius:6px;overflow:hidden;color:inherit}
+.tb-row progress::-webkit-progress-bar{background:#293846}
+.tb-row progress::-webkit-progress-value{background:currentColor;border-radius:6px}
+.tb-row progress::-moz-progress-bar{background:currentColor}
+.tb-review{grid-column:1/-1;justify-self:start;min-height:26px;padding:2px 6px;font-size:13px;margin-left:-6px}
+.tb-drill{border-radius:8px;border-left:3px solid #54d8b8;background:#153334;padding:12px 14px;margin:5px 0;font-size:14px}
+.tb-drill b{color:var(--mint)}.tb-drill small{display:block;color:var(--gold);margin-top:5px}
+.tb-notes{padding:15px 20px;gap:6px 12px;font-weight:600;margin-top:16px}
+.tb-notes small{font-weight:400}
+.tb-notes textarea{width:100%;font:400 15px/1.45 'Segoe UI',sans-serif;resize:vertical;min-height:62px;background:#0b1520;color:var(--ink);border:1px solid #344556;border-radius:8px;padding:9px 12px}
+@media(max-width:930px){
+ .tb-layout{grid-template-columns:minmax(0,1fr)}
+ .tb-fields{max-width:none}
+ .tb-evidence,.tb-notes{padding:16px}
+}
+@media(max-width:520px){
+ .tb-head h2{font-size:22px}
+ .tb-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tb-control:first-child{grid-column:1/-1}
+ .tb-tools{padding:8px;gap:6px}
+ .tb-tools .switch{width:100%}.tb-tools .switch button{flex:1}
+ .tb-key,.tb-hint{font-size:12px;padding-left:12px;padding-right:12px}
+ .tb-plot .zone-tag text{font-size:15px}
+ .tb-row strong{font-size:21px}
+}
+
+.tb-team{margin-top:14px}
+.tb-team summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--mint);padding:12px 19px;border-radius:13px}
+.tb-team summary:hover{background:#162632}
+.tb-team summary:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.tb-roster{max-height:270px;overflow:auto;padding:0 18px 12px}
+.tb-roster table{margin-top:6px;white-space:normal;table-layout:fixed}
+.tb-roster th,.tb-roster td{padding:7px 5px;font-size:13px;text-align:right}
+.tb-roster th:first-child{text-align:left;color:var(--ink);width:56%}
+.tb-roster thead th{position:sticky;top:0;background:#192733}
+.tb-roster tbody th{font-weight:500}
+@media(max-width:520px){
+ .tb-team summary{padding:11px 12px;font-size:13px}
+ .tb-roster{padding:0 10px 10px}
+ .tb-roster th,.tb-roster td{font-size:12px}
+ .tb-roster th:first-child{width:48%}
+}
+
+.bar{gap:clamp(12px,2.2vw,40px)}.bar nav{gap:clamp(2px,.58vw,11px)}.bar nav button{padding-inline:7px;white-space:nowrap;gap:6px;max-width:none}
+body .filters.team-mode{grid-template-columns:repeat(3,minmax(0,1fr)) 40px}
+.mp{display:grid;grid-template-columns:minmax(268px,.86fr) minmax(0,2fr);gap:18px;align-items:start;overflow-wrap:anywhere}
+.mp h2{font-size:clamp(20px,1.9vw,29px);line-height:1.16;letter-spacing:-.7px;margin:6px 0}
+.mp p{font-size:14px;color:var(--less)}.mp-intro{padding:21px 21px 17px;background:linear-gradient(115deg,#183535,transparent)}
+.mp-tag,.mp-listtitle,.mp-stats small:first-child{font:600 11px/1.35 var(--mono);letter-spacing:1.1px;text-transform:uppercase;color:var(--mint)}
+.mp-listtitle,.mp-heading,.mp-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mp-listtitle{color:var(--mute);padding:16px 21px 7px;font-size:10px}.mp-listtitle span{text-align:right}
+.mp-rows{padding:4px 10px 0;max-height:404px;overflow:auto;scrollbar-color:#32505a transparent}
+.mp-person{width:100%;text-align:left;justify-content:space-between;margin-bottom:4px;padding:12px;line-height:1.4;border-radius:9px}
+.mp-person[aria-pressed=true]{background:#173732;border-color:#356659;color:var(--mint)}
+.mp-person b,.mp-person small{display:block}.mp-person b{font-size:16px}.mp-person small{color:var(--less);font-size:12px;font-weight:450;margin-top:3px}
+.mp-person span+span{text-align:right;min-width:52px;font:600 15px var(--mono)}.mp-person span+span b{font-size:20px;letter-spacing:-.7px}
+.mp-roster>.mp-note{border-top:1px solid var(--line);margin:10px 20px 19px;padding-top:13px}
+.mp-empty{grid-column:1/-1;padding:30px}
+.mp-review{min-width:0;padding:clamp(16px,2vw,30px)}
+.mp-heading{flex-wrap:wrap}
+.mp-flag{border-radius:24px;padding:5px 11px;line-height:1.5;font-size:12px;font-weight:600;background:#312c26;color:var(--gold)}
+.mp-flag.mint{background:#173631;color:var(--mint)}
+.mp-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 23px;background:#0d1620;border:1px solid var(--line);border-radius:10px;padding-block:16px}
+.mp-stats>div{padding-inline:clamp(12px,1.65vw,24px);min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+.mp-stats>div+div{border-left:1px solid var(--line)}
+.mp-stats small:first-child{color:var(--less);font-size:10px}.mp-stats small:last-child,.mp-quiet small,.mp .mp-note{color:var(--less);font-size:12px}
+.mp-stats strong{font-size:clamp(22px,2.2vw,34px);line-height:1.14;letter-spacing:-.9px;padding-block:4px}.mp-stats>div:nth-child(2) strong{color:var(--mint)}
+.mp-graph>.mp-tag{color:var(--less);margin-bottom:10px}
+.mp-trace{display:grid;align-items:center;grid-template-columns:minmax(64px,18%) minmax(48px,1fr) 64px 44px;gap:12px;padding:5px 0;font:14px var(--mono)}
+.mp-axis{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#cddce9}
+.mp-trace b,.mp-trace span:last-child{text-align:right}.mp-trace span:last-child{color:var(--mint)}
+.mp-trace progress{display:block;appearance:none;height:9px;width:100%;border:0;border-radius:5px;overflow:hidden;background:var(--line);color:var(--mint)}
+.mp-trace progress::-webkit-progress-bar{background:var(--line)}
+.mp-trace progress::-webkit-progress-value{background:currentColor;border-radius:4px}
+.mp-trace progress::-moz-progress-bar{background:currentColor;border-radius:4px}
+.mp-base progress,.mp-base span:last-child{color:#beaaff}
+.mp-graph .mp-note{margin-top:7px}
+.mp-call{display:grid;align-items:center;grid-template-columns:minmax(142px,.32fr) 1fr;gap:20px;background:linear-gradient(110deg,#12312f,#12242b);border:1px solid #264846;border-radius:10px;padding:18px 20px;margin-top:20px}
+.mp-call h3{margin:0 0 4px;line-height:1.2;font-size:18px}.mp-call p{color:#c6dedb}
+.mp-quiet{border-right:1px solid #375757;padding-right:10px}.mp-quiet strong{display:block;font-size:29px;letter-spacing:-1px;line-height:1.28}
+.mp-actions{flex-wrap:wrap;justify-content:flex-start;gap:9px;margin-top:19px}
+.mp-actions button{min-height:40px}
+.mp-memo,.mp-method{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.mp-memo p{white-space:pre-wrap;margin-top:6px}
+.mp-method summary{cursor:pointer;color:var(--less);font-size:13px}.mp-method p{margin-top:8px;font-size:13px}
+@media(max-width:1300px){.bar nav button{font-size:13px;gap:4px;padding-inline:5px}.bar{gap:12px}.bar .util{gap:3px}}
+@media(max-width:1160px){.bar nav button .icon{display:none}.bar nav button{padding-inline:4px}.bar .util button{padding-inline:7px}}
+@media(max-width:1010px){.bar{flex-wrap:wrap;padding-top:9px;gap:4px}.bar nav{order:3;flex:1 0 100%;justify-content:space-between}.bar nav button{height:44px}.bar .util{gap:9px}.mp{gap:12px;grid-template-columns:minmax(235px,.8fr) minmax(0,1.7fr)}.mp-stats{margin-block:12px}.mp-call{padding:12px;gap:11px}}
+@media(max-width:760px){.mp{display:block}.mp-review{margin-top:13px}.mp-rows{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px}.mp-person{flex:0 0 218px}.mp-listtitle,.mp-roster>.mp-note{display:none}.mp-intro{padding:12px 16px}.mp-intro h2{font-size:20px;margin-block:3px}.mp-tag{font-size:10px}.bar nav button{font-size:12px;padding-inline:2px}}
+@media(max-width:630px){.bar nav{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:6px 0}.bar nav button{height:37px;min-height:33px;white-space:normal;line-height:1.12;font-size:12px;border-radius:6px}.bar nav button[aria-pressed=true]{background:#173330;border-bottom:0}.bar nav #prep{grid-column:span 2}.bar nav button#prep .icon{display:inline}.mp-stats>div{padding-inline:8px}.mp-stats small:first-child{font-size:9px;letter-spacing:.35px}.mp-trace{gap:6px;grid-template-columns:minmax(60px,19%) minmax(30px,1fr) 50px 35px;font-size:12px}.mp-quiet{border:0;border-bottom:1px solid #375757;padding-bottom:9px;display:flex;align-items:center;justify-content:space-between;gap:7px}.mp-quiet strong{font-size:24px}.mp-call{grid-template-columns:1fr}.mp-actions{display:grid;grid-template-columns:1fr 1fr}.mp-actions button{padding:8px;font-size:13px}.mp-review{padding:13px}.mp-stats strong{font-size:20px}.mp-stats small:last-child{font-size:11px}}
+@media(max-width:410px){body .filters.team-mode{grid-template-columns:repeat(3,minmax(0,1fr)) 32px}.mp-stats strong{font-size:18px}.mp-stats>div{padding-inline:6px}.mp-quiet small{font-size:11px}.mp-quiet{padding-right:0}.bar nav button{font-size:11px}.bar .util{gap:2px}}
+@media print{body.pilot #app{display:none!important}body.pilot::after{content:"Tactical Vision / GRID — local viewing only";color:black}}
+.mp-trace b{white-space:nowrap}.mp-grade{font-weight:500;display:inline-block;font-size:12px;line-height:1.45;margin-top:3px;color:var(--less)}
+.mp-grade b{color:var(--ink)}.mp-grade[data-kind=mixed] b,.mp-grade[data-kind=limited] b{color:var(--gold)}
+.tb-head .tv-out{display:flex;align-items:center;gap:12px;margin-left:auto}
+.tv-plan-notes{display:none}
+@media(min-width:1051px) and (max-width:1220px){.tb-head .tv-out{gap:7px}.tb-head .tv-out button{font-size:13px}}
+@media(max-width:1050px){.tb-head .tv-out{margin:0;justify-content:space-between;width:100%}.tb-head .tb-fields{max-width:none}}
+@media print{
+ body:not(.pilot):has(.tb) :is(header,footer,.tb-tools,.tb-hint,.tb-fields,.tb-notes,.tb-head button,.tb-evidence details,.tb-team,.tb-review){display:none!important}
+ .tb{color:#102433;--ink:#132d35;--less:#3c5664;--gold:#794000;--violet:#604298;--mint:#00634b;--line:#c3d6d5;--card:white;print-color-adjust:exact;-webkit-print-color-adjust:exact;margin:0}
+ .tb .tb-head{display:flex;border-top:2px solid #00634b;margin:0 0 12px;padding:8px 0 0;align-items:start}
+ .tb-head .tv-out{width:auto;margin-left:auto}.tb-head .badge{color:#102433;background:#ecf6f4;border:none}
+ .tb .lab-tag{color:#00634b}.tb .tb-head h2{font-size:21px}
+ .tb .tb-layout{display:block}.tb .tb-layout .tb-map{border-radius:8px}
+ .tb .tb-plot{height:320px;max-height:320px;flex:auto;background:#0d1925}
+ .tb .tb-plot>g:last-child>circle,.tb .tb-plot>g:last-child>path,.tb .tb-plot>g:last-child>g[opacity="0.7"]{display:none}
+ .tb .tb-key{padding:9px 16px}.tb .tb-evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 20px;margin-top:12px;padding:15px 20px}
+ .tb .tb-evidence>*{grid-column:1/-1}.tb .tb-evidence .tb-row{grid-column:auto;display:grid;grid-template-columns:1fr auto auto;gap:5px 9px;margin:4px 0}
+ .tb .tb-evidence h2{font-size:18px}.tb .tb-evidence .tb-row strong{font-size:20px;color:#0f2730}.tb .tb-drill{background:#e3f3ee;color:#153932;border-color:#bad9d0}
+ .tb .tb-drill *{color:#143932}.tb .tb-small{font-size:11.5px}
+ .tv-plan-notes{display:block;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;font-size:14px;padding:12px 0;margin-top:8px;color:#123238}
+ .tv-plan-notes b{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:#00634b;display:block;margin-bottom:5px}
+}
+
+.rt-tracks{padding:10px 0 13px;border-top:1px solid var(--line);margin-top:5px}
+.rt-track-title{font-size:13px;font-weight:600;margin-bottom:6px;color:#c3d6e5}
+.rt-track{display:grid;align-items:center;gap:8px;grid-template-columns:16px minmax(0,1fr) 64px;color:var(--player);font:700 13px var(--mono);text-align:center;min-height:20px}
+.rt-track svg{width:100%;height:12px;overflow:visible}
+.rt-track span{font:12px 'Segoe UI',sans-serif;color:var(--less);text-align:right}
+@media print{.rt-tracks{display:none!important}}
+/* Planned movement. The observation layer never advances with the clock. */
+.tb .tb-plot{flex:1 1 auto;min-height:0}
+.tb .tb-tools{padding:9px 14px}
+.rt-title,.rt-bar,.rt-roster,.rt-point,.rt-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rt-deck{background:linear-gradient(115deg,#142431,#101b26);border-top:1px solid #2a4050;padding:10px 17px 7px}
+.rt-title{gap:10px 17px;font-size:13px}
+.rt-title>b{color:#dbe9f5;font-weight:650}
+.rt-roster{gap:6px}
+.rt-c1{--player:#70f4ce}.rt-c2{--player:#75c4ff}.rt-c3{--player:#ff9779}.rt-c4{--player:#f6cc69}.rt-c5{--player:#d2acf9}
+.rt-roster .rt-player{background:#101a25;color:#acbdce;border:1px dashed #56687a;border-radius:50%;font:700 14px var(--mono);min-height:30px;width:30px;padding:0}
+.rt-roster .rt-player.has-route,.rt-roster .rt-player:hover,.rt-roster .rt-player[aria-pressed=true]{color:#091725;border:1px solid var(--player);background:var(--player)}
+.rt-roster .rt-player[aria-pressed=true]{outline:2px solid var(--player);outline-offset:2px}
+.rt-caption,.rt-marks{color:#adc2d4;font-size:12px}
+.rt-caption{margin-left:auto}
+.rt-bar{margin-top:5px;flex-wrap:nowrap;gap:8px}
+.rt-bar button{padding:0 6px;min-height:34px}
+.rt-play{color:#08241c;background:var(--mint);width:38px;font-size:16px}
+.rt-play:hover{background:#c3ffe8}.rt-speed{color:#d2e7fa;font:700 14px var(--mono);min-width:45px}
+.rt-reset{color:#d2e7fa;font-size:20px}
+.rt-clock{min-width:60px;font:700 16px var(--mono);color:var(--mint);text-align:center;white-space:nowrap}
+.rt-rail{min-width:50px;flex:1 1 auto;padding-top:5px}
+.rt-seek{margin:0;width:100%;height:20px;display:block;cursor:pointer;accent-color:var(--mint)}
+.rt-marks{display:flex;justify-content:space-between;font:12px var(--mono);padding-inline:5px;position:relative}
+.rt-marks span{flex:1;text-align:center}.rt-marks span:first-child{text-align:left;flex:0 1 12%}.rt-marks span:last-child{text-align:right;flex:0 1 12%;white-space:nowrap}
+.rt-point{background:#173032;border-bottom:1px solid #27484b;font-size:13px;padding:6px 15px}
+.rt-point button,.rt-actions button{background:#172a38;color:#dbedfa;border:1px solid #355060;font-size:12px;min-height:31px;padding:4px 9px}
+.rt-point button:hover,.rt-actions button:hover{background:#21435a}
+.rt-notice{color:var(--gold)}.rt-info{margin-right:5px;font-weight:600}.rt-time{color:var(--mint);font:700 14px var(--mono)}
+.rt-actions{gap:5px}
+.tb .tb-key{padding:9px 16px 3px}.tb .tb-hint{padding:1px 16px 10px;font-size:12px}
+.tb .tb-head{margin-bottom:10px}
+.tb .tb-evidence{gap:8px}
+.tb .tb-drill{margin-top:auto}
+@media(max-width:1120px){.rt-caption{margin-left:0}.rt-title{gap:6px 12px}.rt-actions button{padding:5px 8px}.tb .tb-tools{gap:6px}}
+@media(max-width:600px){
+ .rt-deck{padding:10px}.rt-caption{display:none}.rt-title{justify-content:space-between}
+ .rt-bar{gap:4px}.rt-title>b{font-size:12px}.rt-play{width:33px}.rt-reset{font-size:16px}.rt-clock{min-width:48px;font-size:13px}
+ .rt-speed{min-width:32px;font-size:12px}.rt-bar button{padding:0 3px}
+ .rt-rail{padding-top:7px}.rt-marks{font-size:10px;padding-inline:0}.rt-marks span:nth-child(even){display:none}
+ .tb .tb-tools{padding:7px 10px}
+ .tb .tb-tools .switch button{font-size:12px;padding:6px 3px}
+ .tb .tb-tools button{min-height:34px}
+ .rt-actions{gap:4px}.tb .rt-actions button{font-size:12px;padding:4px 6px}
+ .rt-point{gap:4px;padding:6px 10px}.rt-point button{min-height:34px}
+ .rt-roster .rt-player{min-height:32px;width:32px}
+ .tb .tb-plot{min-height:180px}
+}
+@media print{
+ .tb-shelf,.rt-editor,.rt-host{display:none!important}
+ .rt-overlay{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .tb .tb-evidence {gap:5px 18px}
+ .tb .tb-drill{margin-top:4px}
+}
+/* Compact strategy shelf. The printable plan omits save actions and other strategies. */
+.pb{margin:0 0 14px;padding:10px 13px;overflow-wrap:anywhere}
+.pb-bar,.pb-row,.pb-confirm,.pb-info{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pb-bar{display:grid;grid-template-columns:minmax(150px,420px) auto auto minmax(0,1fr)}
+.pb button,.pb-name{font-size:13px;min-height:36px;padding:7px 12px}
+.pb-name{background:#0b1520;border:1px solid #344556;border-radius:8px;min-width:0;width:100%;color:var(--ink)}
+.pb-name::placeholder{color:var(--mute)}
+.pb-toggle[aria-expanded=true],.pb-current .pb-meta strong{color:var(--mint)}
+.pb-status,.pb-feedback,.pb-info,.pb-empty,.pb-meta small{font-size:12px;color:var(--less)}
+.pb-status{justify-self:end;text-align:right;font-weight:550}
+.pb-feedback{color:var(--mint);margin-top:7px}
+.pb-warning{color:var(--gold)}
+.pb-panel,.pb-confirm{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.pb-info{justify-content:space-between;gap:4px 12px;margin-bottom:8px}
+.pb-info strong{color:var(--ink)}
+.pb-list{max-height:276px;overflow-y:auto;scrollbar-color:#476276 transparent;padding:4px}
+.pb-row{margin-top:4px;border-radius:8px;background:#0c1620;padding:9px 10px 9px 15px;gap:5px}
+.pb-current{box-shadow:inset 3px 0 #76f3cb;background:#142b31}
+.pb-meta{flex:1 1 270px;min-width:0;font-size:14px}
+.pb-meta small{display:block;font-variant-numeric:tabular-nums;margin-top:3px}
+.pb-delete{color:#ffb5a7}
+.pb-confirm{font-size:13px;color:var(--gold)}
+.pb-confirm strong{flex:1 1 180px}
+.pb-confirm-yes{color:var(--gold)}
+@media(max-width:900px){
+ .pb-bar{grid-template-columns:minmax(0,1fr) auto auto}
+ .pb-status{grid-column:1/-1;justify-self:start;text-align:left}
+}
+@media(max-width:540px){
+ .pb{padding:10px}
+ .pb-bar{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pb-name,.pb-confirm strong{grid-column:1/-1}
+ .pb button{min-height:41px;padding:7px 9px}
+ .pb-row{padding:10px}
+ .pb-meta,.pb-confirm strong{flex-basis:100%}
+ .pb-row button{flex:1;padding-inline:5px}
+}
+@media print{.pb{display:none!important}}
 </style>
+
+
+
+
+
+
 
 </head>
 <body>
@@ -908,8 +1320,12 @@ function compareGames(baseline, additional, filter, privateView=false) {
   const games=new Map();
   if(agrees)for(const r of source.rounds){
    if(r.map!==map.name)continue;
+   // For imports, create each game only at its first matching observation.
+   // Preserve missing games in private mode for the series coverage report.
+   const match=fields.every(k=>r[k]===filter[k]);
+   if(!match&&!privateView)continue;
    if(!games.has(r.matchId))games.set(r.matchId,[]);
-   if(fields.every(k=>r[k]===filter[k]))games.get(r.matchId).push(r);
+   if(match)games.get(r.matchId).push(r);
   }
   // Imported/synthetic files can contain many independent rosters on one
   // map. Only count the games for the requested lineup in those files.
@@ -1181,7 +1597,1813 @@ function inspectRound(body,data,row,zone,tr){
 }
 
 return {loadLocal,localInfo,rankingBlock,preparation,eventFeed,inspectRound};})();
+const {lateEvidence,teamHabits,demoOpposition}=(()=>{
+
+// Evaluate only the held-out series. The first five seconds are a condition,
+// never a claim that the site is safe. Count each eligible round once.
+function lateEvidence(study,filter){
+ const examples=[],others=[],early=[],unused=[],groups=new Map();
+ const opening=filter.from===0 && filter.to===20;
+ let total=0, excluded=0;
+ if(opening)for(const e of study.entries){
+   if(e.series===0)continue;
+   const {rounds,area}=e.sample;
+   if(!groups.has(e.series))groups.set(e.series,{series:e.series,ids:[],total:0,early:0,quiet:0,late:0,rate:null});
+   const group=groups.get(e.series);
+   if(e.id)group.ids.push(e.id);
+   group.total+=rounds.length;
+   excluded+=e.sample.excluded;
+   for(const r of rounds){
+     total++;
+     const first=r.hits.find(c=>contains(area,c));
+     if(first && first.t<5){early.push(r);group.early++;continue}
+     group.quiet++;
+     if(first){examples.push(r);group.late++}
+     else if(r.hits.length) others.push(r);
+     else unused.push(r);
+   }
+ }
+ const quiet=total-early.length, late=examples.length;
+ const rate=quiet?Math.round(100*late/quiet):null;
+ // Keep every comparison visible, including series with no eligible rounds.
+ // Tiny series contribute to the pooled rate but cannot establish repetition.
+ const bySeries=[...groups.values()];
+ let series=0,seen=0,qualified=0,repeated=0,low,high;
+ for(const g of bySeries){
+   if(!g.quiet)continue;
+   g.rate=Math.round(100*g.late/g.quiet);
+   series++;
+   if(g.late)seen++;
+   if(g.quiet<3)continue;
+   qualified++;
+   if(g.late)repeated++;
+   if(!low||g.late*low.quiet<low.late*g.quiet)low=g;
+   if(!high||g.late*high.quiet>high.late*g.quiet)high=g;
+ }
+ // Compare exact fractions. A displayed gap of 30 pp may be just below 30.
+ // Input order does not establish chronology, so report range, not a trend.
+ const gap=qualified<2?0:100*(high.late*low.quiet-low.late*high.quiet);
+ const denominator=qualified<2?1:high.quiet*low.quiet;
+ const spread=qualified<2?null:Math.round(gap/denominator);
+ const drift=gap>=30*denominator;
+ const concentrated=seen===1&&series>=2;
+ const limited=!study.baselineGame?.sample.total||quiet<10||qualified<2;
+ const mixed=drift||concentrated||(late>0&&repeated<2);
+ const strength=limited?'limited':mixed?'mixed':qualified>=3&&quiet>=20?'strong':'moderate';
+ const supported=strength==='moderate'||strength==='strong';
+ const recommend=supported&&late*2>=quiet;
+ return {opening,total,excluded,quiet,late,rate,examples,others,unused,early,supported,series,
+   bySeries,seen,qualified,concentrated,spread,drift,strength,recommend};
+}
+
+// Use the first matching game to pick a zone, then score it on the others.
+// Scope before grouping to avoid repeated scans through unrelated rosters.
+function teamHabits(data,filter){
+ const m=data.maps.find(o=>o.name===filter.map);
+ if(!m)return [];
+ const groups=new Map();
+ for(const r of data.rounds){
+   if(r.map!==filter.map||r.side!==filter.side||r.team!==filter.team)continue;
+   const key=JSON.stringify([r.player,r.ability]);
+   if(!groups.has(key))groups.set(key,{player:r.player,ability:r.ability,first:r.matchId,rows:[]});
+   groups.get(key).rows.push(r);
+ }
+ const habits=[];
+ for(const {player,ability,first,rows} of groups.values()){
+   const ref=rows.filter(r=>r.matchId===first&&r.valid);
+   const other=rows.filter(r=>r.matchId!==first&&r.valid);
+   if(!ref.length||!other.length)continue;
+   const castsFrom=(r,zone)=>r.casts.some(c=>c.t>=0&&c.t<20&&contains(zone,c));
+   const [zone,base]=m.zones.map(z=>[z,ref.filter(r=>castsFrom(r,z)).length]).sort((a,b)=>b[1]-a[1])[0];
+   if(!base)continue;
+   const repeats=other.filter(r=>castsFrom(r,zone));
+   const games=new Set(other.map(r=>r.matchId)).size;
+   const seen=new Set(repeats.map(r=>r.matchId)).size;
+   const count=repeats.length,total=other.length;
+   habits.push({first,base,baseTotal:ref.length,player,ability,zone:zone.name,count,total,games,seen,
+     rate:Math.round(100*count/total),recurrent:games>=2&&seen>=2&&total>=10&&count*5>=3*total});
+ }
+ return habits.sort((a,b)=>Number(b.recurrent)-Number(a.recurrent)||b.count*a.total-a.count*b.total||b.total-a.total);
+}
+
+// The two fictional sides have disjoint IDs in the source simulator. The
+// opposing side is staged for replay only and never enters a scouting sample.
+function demoOpposition(data){
+ return data.rounds.map(r=>{
+   const n=Number(r.matchId.slice(1));
+   const shift=n<=6?6:-6;
+   return {...r,matchId:'S'+String(n+shift).padStart(2,'0'),round:r.round>12?r.round-12:r.round+12};
+ });
+}
+
+return {lateEvidence,teamHabits,demoOpposition};})();
+const {mountReplay,replayOptions}=(()=>{
+
+
+// Keep the comparison tied to real rows, including rounds with zero casts.
+// The paired demo context never contributes to the selected player's sample.
+function replayOptions(data,filter,study,selected=null){
+ const choices=study?.entries.flatMap(e=>e.sample.rounds)??scout(data,filter).rounds;
+
+ const area=data.maps.find(m=>m.name===filter.map).zones.find(z=>z.name===filter.zone);
+ const first=r=>r.hits.find(c=>contains(area,c))?.t??-Infinity;
+ // Match the late alert's first qualifying cast per round, even when only
+ // a later held-out game supplies the delayed example. Prefer the earliest
+ // such game so the pair is stable when more comparisons are appended.
+ const held=study?.entries.filter(e=>e.series>0&&e.sample.total)??[];
+ const opening=filter.from===0&&filter.to===20;
+ const delayed=opening?held.find(e=>e.sample.rounds.some(r=>first(r)>=5)):null;
+ const pool=(delayed??held[0])?.sample.rounds??choices;
+ // Rows may have been rebuilt by a language switch. Match by observation identity.
+ const pinned=selected&&choices.find(r=>['map','team','player','ability','side','matchId','round'].every(k=>r[k]===selected[k]));
+ const a=pinned||pool.reduce((best,r)=>!best||first(r)>first(best)?r:best,null);
+ if(!a)return {choices,left:-1,right:-1};
+ // Prioritize an adjacent round in the same game with a cast elsewhere.
+ const heldRounds=new Set(held.flatMap(e=>e.sample.rounds));
+ const rank=r=>[Number(!!delayed&&!heldRounds.has(r)),Number(r.match===a.match),Number(!r.hits.length),Number(r.matchId!==a.matchId),Math.abs(r.round-a.round)];
+ const b=choices.filter(r=>r!==a).sort((x,y)=>{
+  const X=rank(x),Y=rank(y);
+  for(let i=0;i<X.length;i++)if(X[i]!==Y[i])return X[i]-Y[i];
+  return 0;
+ })[0];
+ return {choices,left:choices.indexOf(a),right:b?choices.indexOf(b):-1};
+}
+
+function replayLane(data,row,filter,demo){
+ const events=[];
+ const source=demo&&data.replayRounds?data.rounds.concat(data.replayRounds):data.rounds;
+ const map=data.maps.find(m=>m.name===row.map),zone=map.zones.find(z=>z.name===filter.zone);
+ let both=false,excluded=0;
+ for(const other of source){
+  if(other.matchId!==row.matchId||other.map!==row.map||other.round!==row.round)continue;
+  const team=other.team===row.team;
+  if(team!==(other.side===row.side))continue;
+  if(!other.valid){excluded++;continue}
+  if(!team)both=true;
+  const role=!team?'rival':other.player===row.player&&other.ability===row.ability?'target':'team';
+  for(const cast of other.casts){
+   if(cast.t<filter.from||cast.t>=filter.to)continue;
+   const inZone=contains(zone,cast);
+   const area=inZone?zone:map.zones.find(z=>contains(z,cast));
+   events.push({...cast,role,ability:other.ability,player:other.player,team:other.team,inZone,area:area?.name});
+  }
+ }
+ events.sort((x,y)=>x.t-y.t||Number(x.role==='target')-Number(y.role==='target'));
+ const featured=events.find(e=>e.role==='target'&&e.inZone)??events.find(e=>e.role==='target');
+ return {events,both,excluded,featured};
+}
+
+// A short span stays at its full length. For unbounded filters, trim unused
+// tails to a second beyond the extremes. All times are relative to live zero.
+function replayClock(lanes,filter){
+ const times=[...new Set(lanes.flatMap(l=>l.events.map(e=>e.t)))].sort((a,b)=>a-b);
+ const lo=filter.from===-600?Math.min(-1,Math.max(-600,Math.floor((times[0]??-9)-1))):filter.from;
+ const hi=filter.to===600?Math.max(1,filter.from+1,Math.min(600,Math.ceil((times.at(-1)??(filter.from+9))+1))):filter.to;
+ const targets=lanes.flatMap(l=>l.featured?[l.featured.t]:[]);
+ const initial=targets.length?Math.max(...targets):times[0]??lo;
+ return {lo,hi,initial,times};
+}
+
+const palette={target:'#80ffcf',team:'#77baff',rival:'#ff967e'};
+const h=(tag,cls,text)=>{
+ const el=document.createElement(tag);
+ if(cls)el.className=cls;
+ if(text!=null)el.textContent=text;
+ return el;
+};
+const act=(id,caption,icon)=>{
+ const el=h('button','rp-icon');
+ el.id=id;el.type='button';el.setAttribute('aria-label',caption);el.title=caption;
+ el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icon+'"/></svg>';
+ return el;
+};
+const format=(t,lv)=>Number(t.toFixed(3)).toLocaleString(lv?'lv-LV':'en-US',{maximumFractionDigits:3})+' s';
+const roundLabel=r=>r.matchId+' / R'+String(r.round).padStart(2,'0');
+const reduceMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const svgTag=(tag,attrs,text)=>{
+ const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+ if(text!=null)el.textContent=text;
+ return el;
+};
+
+function playfield(map,zone,demo,lv,id){
+ const frame=h('div','rp-field');
+ const svg=svgTag('svg',{viewBox:'0 0 840 440','aria-hidden':'true'});
+ const [l,b,r,t]=map.bounds;
+ const scale=Math.min((demo?840:728)/(r-l),(demo?440:350)/(t-b));
+ const proj=c=>[420+(c.x-(l+r)/2)*scale,220-(c.y-(b+t)/2)*scale];
+ if(demo){
+  // Use the very same fictional layout as Scout. Namespace its paint servers
+  // so either replay can be shown while the original plot is hidden.
+  draw(svg,{map,demo:true,active:zone,rows:[],chosen:-1,density:false,lv,selectZone:()=>{},pickPoint:()=>{}});
+  for(const n of svg.querySelectorAll('[id]'))n.id=id+'-'+n.id;
+  for(const n of svg.querySelectorAll('[fill^="url(#"]'))n.setAttribute('fill',n.getAttribute('fill').replace('url(#','url(#'+id+'-'));
+ }else{
+  // Imported coordinates are projected at uniform scale with Y pointing up.
+  const [x,y]=proj({x:l,y:t}),w=(r-l)*scale,height=(t-b)*scale;
+  const clip=svgTag('clipPath',{id:id+'-bounds'});
+  clip.append(svgTag('rect',{x,y,width:w,height}));svg.append(clip);
+  const plane=svgTag('g',{'clip-path':'url(#'+id+'-bounds)'});
+  plane.append(svgTag('rect',{x,y,width:w,height,fill:'#142735',stroke:'#628196','stroke-width':3}));
+  for(let i=1;i<12;i++){
+   plane.append(svgTag('path',{d:'M'+(x+w*i/12)+' '+y+'v'+height+'M'+x+' '+(y+height*i/12)+'h'+w,stroke:'#6f9db5',opacity:i%3?.13:.31}));
+  }
+  for(const z of map.zones){
+   const [cx,cy]=proj(z);
+   plane.append(svgTag('circle',{cx,cy,r:z.r*scale,class:z.name===zone?'ring active':'ring'}));
+  }
+  svg.append(plane);
+  const axisText=(ay,text)=>svg.append(svgTag('text',{x:420,y:ay,'text-anchor':'middle',fill:'#acc7d9','font-family':'monospace','font-size':18},text));
+  const short=n=>Number(n.toPrecision(6));
+  axisText(30,'+Y ↑   '+short(t));axisText(426,'X   '+short(l)+'  →  '+short(r)+'     Y   '+short(b));
+ }
+ const layer=h('canvas');layer.width=1680;layer.height=880;layer.setAttribute('aria-hidden','true');
+ const ctx=layer.getContext('2d');ctx.scale(2,2);
+ frame.append(svg,layer);
+ const colors=palette;
+ // Each cast remains at the measured origin. A growing ring encodes time
+ // since activation, never a projectile path or player movement.
+ function animate(events,time,motion){
+  ctx.clearRect(0,0,840,440);
+  const reach=events.findLastIndex(e=>e.t<=time);
+  if(reach<0)return;
+  // Bound drawing work on dense imports. The event list always retains every cast.
+  const visible=events.slice(Math.max(0,reach-255),reach+1);
+  const target=events.findLast(e=>e.t<=time&&e.role==='target');
+  if(target&&!visible.includes(target))visible.push(target);
+  for(const focused of [false,true])for(const e of visible){
+   if((e.role==='target')!==focused)continue;
+   const [cx,cy]=proj(e),age=time-e.t,color=colors[e.role];
+   const pulse=motion?Math.max(0,1-age/1.45):0;
+   const size=(focused?11:7)+pulse*4;
+   ctx.save();ctx.translate(cx,cy);
+   if(pulse){
+    ctx.globalAlpha=.85*pulse;ctx.strokeStyle=color;ctx.lineWidth=1+3*pulse;
+    ctx.beginPath();ctx.arc(0,0,17+(1-pulse)*39,0,2*Math.PI);ctx.stroke();
+   }
+   ctx.globalAlpha=focused?1:Math.max(.49,1-age*.14);
+   if(focused||age<1.6){
+    const glow=ctx.createRadialGradient(0,0,0,0,0,42);
+    glow.addColorStop(0,color+'9b');glow.addColorStop(1,color+'00');ctx.fillStyle=glow;
+    ctx.fillRect(-42,-42,84,84);
+   }
+   ctx.strokeStyle='#07121d';ctx.lineWidth=2.8;ctx.fillStyle=color;
+   if(e.role==='rival')ctx.rotate(Math.PI/4);
+   ctx.beginPath();
+   if(e.role==='rival')ctx.rect(-size,-size,size*2,size*2);
+   else ctx.arc(0,0,size,0,Math.PI*2);
+   ctx.fill();ctx.stroke();
+   if(focused){
+    ctx.lineWidth=2.7;ctx.strokeStyle=color;
+    ctx.beginPath();ctx.arc(0,0,19,0,2*Math.PI);ctx.stroke();
+    for(let i=0;i<4;i++){ctx.rotate(Math.PI/2);ctx.beginPath();ctx.moveTo(16,0);ctx.lineTo(27,0);ctx.stroke()}
+   }
+   ctx.restore();
+  }
+ }
+ return {frame,animate};
+}
+
+function mountReplay(container,{data,filter,study,lv,demo,privateView=false,selected,onClose,onSelect}){
+ const tr=(a,b)=>lv?a:b;
+ const root=h('section','rp-view');
+ const close=act('rpClose',tr('Aizvērt atkārtojumu','Close replay'),'M6 6L18 18M6 18L18 6');
+ const title=h('div','rp-head');
+ const heading=h('h2','',tr('Raundu atkārtojums','Round replay'));
+ const who=h('span','rp-who',[filter.map,filter.team,filter.player,filter.ability,filter.zone].join(' · '));
+ const badge=h('span','badge',privateView?tr('GRID · Lokāli','GRID · Local'):demo?tr('Simulēti dati','Simulated data'):tr('Lokāls imports','Local import'));
+ title.append(heading,who,badge,close);root.append(title);container.replaceChildren(root);
+ let playing=false,raf=0,now=0,anchor=0,start=0,lanes=[],clock=null;
+ const stop=()=>{playing=false;cancelAnimationFrame(raf)};
+ const cleanup=()=>{stop();document.removeEventListener('visibilitychange',hide);root.remove()};
+ const leave=()=>{cleanup();onClose?.()};
+ close.onclick=leave;
+ const hide=()=>{if(document.hidden&&playing)pause()};
+ const {choices,left,right}=replayOptions(data,filter,study,selected);
+ if(!choices.length){
+  root.append(h('p','rp-note',tr('Nav derīgu raundu. Izvēlies citus filtrus.','No valid rounds. Try different filters.')));
+  return cleanup;
+ }
+ const current=right<0?[left]:[left,right];
+ const map=data.maps.find(m=>m.name===filter.map);
+ const boards=h('div','rp-pair');
+ const shelf=h('div','rp-controls');
+ const legend=h('div','rp-key');
+ const jumps=h('div','rp-pair rp-lists');
+ const caveat=h('p','rp-note');
+ root.append(boards,shelf,legend,jumps,caveat);
+ const caption=(event)=>event.area??('X '+Number(event.x.toFixed(2))+' · Y '+Number(event.y.toFixed(2)));
+ const fields=current.map((i,k)=>{
+  const panel=h('article','rp-board');
+  const top=h('div','rp-top');
+  const tag=h('b','rp-label',k?'B':'A');
+  const sel=h('select','rp-choose');sel.id=k?'rpRight':'rpLeft';
+  sel.setAttribute('aria-label',tr('Raunds ','Round ')+tag.textContent);
+  const items=document.createDocumentFragment();
+  for(let j=0;j<choices.length;j++)items.append(new Option(roundLabel(choices[j]),String(j)));
+  sel.append(items);sel.value=String(i);
+  sel.onchange=()=>{
+   const next=Number(sel.value),other=1-k;
+   if(next===current[other])current[other]=current[k];
+   current[k]=next;onSelect?.(choices[current[0]]);
+   load();
+  };
+  const badge=h('span','rp-outcome');
+  top.append(tag,sel,badge);
+  const board=playfield(map,filter.zone,demo,lv,sel.id);
+  const reading=h('div','rp-reading');
+  const eventTime=h('strong');
+  const eventText=h('span');
+  reading.append(eventTime,eventText);
+  panel.append(top,board.frame,reading);boards.append(panel);
+  const list=h('div','rp-list');jumps.append(list);
+  return {...board,sel,badge,eventTime,eventText,list};
+ });
+
+ const transport=h('div','rp-transport');
+ const startBtn=act('rpStart',tr('Uz sākumu','Jump to start'),'M5 5V19M19 5L9 12L19 19Z');
+ const prev=act('rpPrev',tr('Iepriekšējais notikums','Previous event'),'M15 5L8 12L15 19');
+ const next=act('rpNext',tr('Nākamais notikums','Next event'),'M9 5L16 12L9 19');
+ const play=act('rpPlay',tr('Atskaņot','Play'),'M7 4L20 12L7 20Z');
+ const stamp=h('strong','rp-clock');
+ const speed=h('select','rp-speed');speed.id='rpSpeed';speed.setAttribute('aria-label',tr('Ātrums','Playback speed'));
+ for(const rate of [.5,1,2,4])speed.append(new Option(rate+'×',String(rate)));
+ speed.value='1';
+ transport.append(startBtn,prev,play,next,speed,stamp);
+ const slider=h('div','rp-scrub');
+ const seek=h('input');seek.type='range';seek.id='rpSeek';seek.setAttribute('aria-label',tr('Kopīgais laiks sekundēs','Shared time in seconds'));seek.step='any';
+ const track=h('canvas');track.width=2000;track.height=112;track.setAttribute('aria-hidden','true');
+ const range=h('div','rp-range');
+ slider.append(track,seek,range);shelf.append(transport,slider);
+ const key=(role,label)=>{const chip=h('span','rp-'+role,label);legend.append(chip)};
+ function paintTrack(){
+  const cx=track.getContext('2d');
+  cx.clearRect(0,0,track.width,track.height);
+  const pos=t=>track.width*(t-clock.lo)/(clock.hi-clock.lo);
+  for(let i=0;i<=20;i++){
+   cx.fillStyle=i%5?'#263645':'#435969';cx.fillRect(track.width*i/20,0,2,112);
+  }
+  for(const [k,lane] of lanes.entries()){
+   const y=lanes.length===1?56:k?82:30;
+   cx.fillStyle='#486172';cx.fillRect(0,y-1,2000,2);
+   for(const focused of [false,true])for(const item of lane.events){
+    if((item.role==='target')!==focused)continue;
+    const r=focused?20:11;
+    cx.fillStyle=palette[item.role];cx.fillRect(pos(item.t)-(focused?6:4),y-r,focused?12:8,r*2);
+   }
+  }
+ }
+ const motion=!reduceMotion();
+ function update(t){
+  now=Math.max(clock.lo,Math.min(clock.hi,t));
+  seek.value=String(now);
+  const text=format(Number(now.toFixed(1)),lv);
+  seek.setAttribute('aria-valuetext',text);stamp.textContent=text;
+  slider.style.setProperty('--pos',(100*(now-clock.lo)/(clock.hi-clock.lo))+'%');
+  prev.disabled=!clock.times.length||clock.times[0]>=now;
+  next.disabled=!clock.times.length||clock.times.at(-1)<=now;
+  for(const [k,lane] of lanes.entries()){
+   const ui=fields[k];
+   ui.animate(lane.events,now,motion);
+   const latest=lane.events.findLast(e=>e.t<=now);
+   if(lane.active!==latest||!lane.ready){
+    lane.ready=true;
+    lane.active=latest;
+    ui.eventTime.textContent=latest?format(latest.t,lv):'—';
+    ui.eventText.textContent=latest?[latest.player,latest.ability,caption(latest)].join(' · '):lane.events.length?tr('Pirms pirmā notikuma','Before first cast'):tr('Šajā posmā nav notikumu','No casts in this window');
+    ui.eventTime.style.color=latest?palette[latest.role]:'';
+    const idx=latest?lane.events.lastIndexOf(latest):-1;
+    if(lane.page!==Math.floor(Math.max(0,idx)/40))showList(k,Math.floor(Math.max(0,idx)/40));
+    ui.list.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    const active=ui.list.querySelector('[data-index="'+idx+'"]');
+    if(active)active.setAttribute('aria-current','true');
+   }
+  }
+ }
+ function showList(k,page){
+  const lane=lanes[k],ui=fields[k];
+  lane.page=page;
+  const bar=h('div','rp-listhead');
+  bar.append(h('b','',String.fromCharCode(65+k)+'  /  '+roundLabel(choices[current[k]])),h('span','',tr('Notikumi','Casts')+' · '+lane.events.length));
+  if(lane.events.length>40){
+   for(const delta of [-1,1]){
+    const btn=h('button','',delta<0?'←':'→');
+    btn.disabled=page+delta<0||(page+delta)*40>=lane.events.length;
+    btn.setAttribute('aria-label',delta<0?tr('Iepriekšējā lapa','Previous page'):tr('Nākamā lapa','Next page'));
+    btn.onclick=()=>{pause();showList(k,page+delta)};
+    bar.append(btn);
+   }
+  }
+  ui.list.replaceChildren(bar);
+  for(let i=page*40;i<Math.min((page+1)*40,lane.events.length);i++){
+   const e=lane.events[i];
+   const btn=h('button','rp-event rp-'+e.role);
+   btn.dataset.t=String(e.t);btn.dataset.index=String(i);
+   btn.title=e.team+' · '+e.player+' · '+e.ability+' · '+caption(e);
+   btn.append(h('b','',format(e.t,lv)),h('span','',e.player+' · '+e.ability),h('small','',caption(e)));
+   btn.onclick=()=>jump(e.t);
+   if(e===lane.active)btn.setAttribute('aria-current','true');
+   ui.list.append(btn);
+  }
+ }
+ function playState(){
+  play.title=playing?tr('Pauze','Pause'):tr('Atskaņot','Play');
+  play.setAttribute('aria-label',play.title);
+  play.querySelector('path').setAttribute('d',playing?'M8 5V19M16 5V19':'M7 4L20 12L7 20Z');
+ }
+ function pause(){stop();playState()}
+ function jump(t){pause();update(t)}
+ function tick(ts){
+  if(!playing)return;
+  if(!root.isConnected){cleanup();return}
+  update(start+Math.max(0,ts-anchor)*Number(speed.value)/1000);
+  if(now>=clock.hi)pause();else raf=requestAnimationFrame(tick);
+ }
+ play.onclick=()=>{
+  if(playing){pause();return}
+  if(now>=clock.hi)update(clock.lo);
+  start=now;anchor=performance.now();
+  playing=true;playState();raf=requestAnimationFrame(tick);
+ };
+ speed.onchange=()=>{start=now;anchor=performance.now()};
+ startBtn.onclick=()=>jump(clock.lo);
+ prev.onclick=()=>jump(clock.times.findLast(t=>t<now)??clock.lo);
+ next.onclick=()=>jump(clock.times.find(t=>t>now)??clock.hi);
+ seek.oninput=()=>jump(Number(seek.value));
+ seek.onkeydown=e=>{
+  const delta={ArrowLeft:-.1,ArrowRight:.1,ArrowDown:-.1,ArrowUp:.1,PageDown:-1,PageUp:1}[e.key];
+  if(delta){e.preventDefault();jump(Number((now+delta).toFixed(4)))}
+ };
+ document.addEventListener('visibilitychange',hide);
+ function load(){
+  pause();
+  lanes=current.map((i,k)=>{
+   const row=choices[i],ui=fields[k];
+   const lane=replayLane(data,row,filter,demo);
+   ui.sel.value=String(i);
+   const pick=lane.featured;
+   ui.badge.classList.toggle('rp-hit',row.match);
+   ui.badge.textContent=pick?format(pick.t,lv)+' · '+caption(pick):tr('Spēja nav lietota','No target cast');
+   ui.badge.title=ui.badge.textContent;
+   return lane;
+  });
+  clock=replayClock(lanes,filter);
+  seek.min=String(clock.lo);seek.max=String(clock.hi);
+  range.replaceChildren(...[0,.25,.5,.75,1].map(f=>h('span','',format(clock.lo+f*(clock.hi-clock.lo),lv))));
+  legend.replaceChildren();
+  key('target',filter.player+' · '+filter.ability);
+  key('team',tr('Pārējās spējas','Other casts')+' · '+filter.team);
+  if(lanes.some(l=>l.both))key('rival',tr('Pretinieks','Opponent'));
+  const missing=lanes.flatMap((l,i)=>l.both?[]:[String.fromCharCode(65+i)]);
+  const errors=lanes.reduce((n,l)=>n+l.excluded,0);
+  const notes=[tr('Punkti rāda spējas aktivizēšanas vietu. Kustība un mērķis nav zināmi.','Dots show cast origins. Movement and destinations are unknown.')];
+  if(demo)notes.push(tr('Pretinieku notikumi inscenēti tikai šai demonstrācijai.','Opposing casts are staged for this demo only.'));
+  if(missing.length)notes.push(tr('Nav pretinieka datu','No opponent data')+' · '+missing.join(', ')+'.');
+  if(errors)notes.push(tr('Izlaisti nederīgi ieraksti','Excluded observations')+' · '+errors+'.');
+  if(lanes.some(l=>l.events.length>256))notes.push(tr('Kartē redzami pēdējie 256 notikumi un pēdējā atlasītās spējas lietošana.','Map shows the latest 256 casts and the latest target cast.'));
+  caveat.textContent=notes.join(' ');
+  paintTrack();
+  update(clock.initial);
+ }
+ load();
+ return cleanup;
+}
+
+return {mountReplay,replayOptions};})();
+const {latePanel,selfPanel,coachSheet}=(()=>{
+
+
+
+
+const ui=(tag,cls='',text)=>{
+ const el=document.createElement(tag);el.className=cls;
+ if(text!==undefined)el.textContent=text;
+ return el;
+};
+const action=(text,fn,cls='outline')=>{
+ const el=ui('button',cls,text);el.onclick=fn;return el;
+};
+const copy=lv=>(a,b)=>lv?a:b;
+const code=r=>r.matchId+' / R'+String(r.round).padStart(2,'0');
+const time=(t,lv)=>t.toLocaleString(lv?'lv-LV':'en-US',{maximumFractionDigits:2})+' s';
+function prescription(x,f,lv){
+ const t=copy(lv);
+ if(!x.quiet)return t('Nav salīdzināmu raundu bez agras aktivizācijas.','No comparison rounds without an early cast here.');
+ if(x.strength==='limited')return t('Maza izlase. Pirms taktikas maiņas pārbaudi vēl vienu sēriju.','Limited sample. Review another series before changing the call.');
+ if(x.strength==='mixed')return t('Saglabā pašreizējo plānu. Salīdzini sākumus sērijās ar atšķirīgu biežumu.','Keep your current plan. Compare openings in the highest and lowest rate series.');
+ if(!x.late)return t('Vēlāka aktivizācija šeit netika novērota. Pārbaudi arī citas zonas.','No later cast here in this sample. Review other zones too.');
+ if(x.recommend)return t('Ja pirmajās 5 s aktivizācijas nav, pirms virzības pārbaudi '+f.zone+' vēlreiz. Piesedz otru pieeju.','If the first 5 s are quiet, recheck '+f.zone+' before committing. Keep the second lane covered.');
+ return t('Pārskati vēlos gadījumus, pirms maini taktiku zonā '+f.zone+'.','Review the late exceptions before changing your plan for '+f.zone+'.');
+}
+function strengthLabel(x,lv){
+ const t=copy(lv);
+ return t('Datu pamatojums','Evidence')+' · '+({
+  limited:t('nepietiekams','Limited'),mixed:t('pretrunīgs','Mixed'),
+  moderate:t('vidējs','Moderate'),strong:t('spēcīgs','Strong')
+ })[x.strength];
+}
+function context(x,lv){
+ const t=copy(lv);
+ const parts=[];
+ if(x.concentrated)parts.push(t('Vēlie gadījumi tikai vienā sērijā.','Late casts in just one series.'));
+ else if(x.strength==='mixed'&&!x.drift)parts.push(t('Vēlie gadījumi neatkārtojās divās sērijās ar vismaz 3 klusiem sākumiem katrā.','Fewer than two series had both a late cast and at least 3 quiet openings.'));
+ if(x.drift)parts.push(t('Krasas atšķirības starp sērijām.','Rates vary sharply across series.'));
+ if(x.strength==='limited')parts.push(t('Vajag vismaz 10 klusus sākumus kopā un vismaz 3 katrā no divām sērijām.','Need 10 quiet openings overall and at least 3 in each of two series.'));
+ if(x.spread!==null)parts.push(t('Sērijas ar ≥3 klusiem sākumiem','Series with ≥3 quiet openings')+' · '+x.qualified+'  /  '+t('starpība','range')+' '+x.spread+t(' p. p.',' pp'));
+ return parts.join(' ');
+}
+function seriesLabel(g,lv){
+ return g.ids.length===1?g.ids[0]:copy(lv)('Sērija ','Series ')+g.series;
+}
+function seriesBreakdown(x,lv){
+ const t=copy(lv),section=ui('section','late-proof');
+ const summary=ui('div','late-summary');
+ summary.append(ui('b','late-grade',strengthLabel(x,lv)),ui('span','',context(x,lv)));
+ const rules=ui('details','late-rules');
+ rules.append(ui('summary','',t('Kā vērtējam?','How we grade')),
+  ui('p','',t('Vērtējam izlases lielumu un sēriju saskaņu. Nākamo raundu neprognozējam. Vajag vismaz 10 klusus sākumus kopā un divas sērijas ar vismaz 3 katrā. Mazākas sērijas iekļaujam kopējā biežumā.','We rate sample size and consistency, without predicting the next round. We need 10 quiet openings overall and two series with at least 3 each. Smaller series still count toward the pooled rate.')),
+  ui('p','',t('Ja biežums šajās sērijās atšķiras par vismaz 30 procentpunktiem pirms noapaļošanas vai vēlie gadījumi ir, taču tie neatkārtojas vismaz divās šādās sērijās, dati ir pretrunīgi. Citādi pamatojums ir vidējs, bet no 20 klusiem sākumiem un trim šādām sērijām tas ir spēcīgs. Atkārtotu pārbaudi iesakām no 50% ar vismaz vidēju pamatojumu.','Evidence is mixed if the rates in these series differ by at least 30 percentage points before rounding, or if late casts occur but fail to recur in two such series. Otherwise it is moderate, rising to strong at 20 quiet openings and three qualifying series. A recheck needs at least moderate evidence and a pooled rate of 50% or more.')));
+ const list=ui('div','late-series');
+ const step=4;
+ let offset=0;
+ function page(){
+  list.replaceChildren();
+  const turn=(d,label)=>{
+   const a=action(d<0?'←':'→',()=>{offset+=step*d;page()});
+   a.setAttribute('aria-label',label);
+   return a;
+  };
+  if(offset)list.append(turn(-1,t('Iepriekšējās sērijas','Previous series')));
+  for(const g of x.bySeries.slice(offset,offset+step)){
+   const item=ui('div','late-split');
+   const title=ui('b','',seriesLabel(g,lv));
+   title.title=g.ids.join(', ');
+   item.append(title);
+   if(g.quiet){
+    const value=g.late+'/'+g.quiet+' · '+g.rate+'%';
+    const meter=ui('progress');meter.max=g.quiet;meter.value=g.late;
+    meter.setAttribute('aria-label',title.textContent+' · '+value);
+    item.append(ui('span','',value),meter);
+   }else item.append(ui('span','',g.total?t('Tikai agrīni','All early'):t('Nav datu','No data')));
+   list.append(item);
+  }
+  if(offset+step<x.bySeries.length)list.append(turn(1,t('Nākamās sērijas','Next series')));
+ }
+ page();
+ section.append(summary,list,rules);
+ return section;
+}
+function explain(x,f,lv){
+ const t=copy(lv);
+ return t('Pirmajās 5 sekundēs no zonas '+f.zone+' spēju neaktivizēja '+x.quiet+' raundos. No tiem '+x.late+' raundos to tur aktivizēja nākamajās 15 sekundēs.',
+ 'In '+x.late+' of '+x.quiet+' rounds with no '+f.ability+' from '+f.zone+' in the first 5 s, the player cast from there in the next 15 s.');
+}
+function latePanel(box,{study,filter,lv,pick,play}){
+ const t=copy(lv),x=lateEvidence(study,filter);
+ box.hidden=!x.opening||!x.total||!study.baselineGame?.sample.total;box.replaceChildren();
+ if(box.hidden)return;
+ const score=ui('div','late-score'),tag=ui('div','lab-tag',t('5–20 s · vēlu','5–20 s · late'));
+ score.append(tag,ui('strong','',x.rate==null?'—':x.rate+'%'));
+ const words=ui('div','late-text');
+ words.append(ui('b','',prescription(x,filter,lv)));
+ if(x.quiet)words.append(ui('p','',explain(x,filter,lv)));
+ words.append(ui('small','',t('Salīdzinājums','Comparison only')+' · '+x.total+t(' raundi',' rounds')+' − '+x.early.length+t(' agrīni',' early')+' = '+x.quiet+t(' bez agras aktivizācijas',' without an early cast')));
+ const buttons=ui('div','late-actions');
+ if(play&&x.examples.length){const a=action(t('Skatīt paralēli','Watch side by side')+'  ▷',play,'accent');a.id='watchPair';buttons.append(a)}
+ if(x.examples.length){
+  const button=action(t('Vēlie raundi','Late rounds')+'  ·  '+x.late,()=>{
+   const pane=box.querySelector('.late-rows');pane.hidden=!pane.hidden;
+   button.setAttribute('aria-expanded',String(!pane.hidden));
+  },'outline');button.id='lateList';button.setAttribute('aria-expanded','false');buttons.append(button);
+ }
+ const rows=ui('div','late-rows');rows.hidden=true;
+ box.dataset.strength=x.strength;
+ box.append(score,words,buttons,seriesBreakdown(x,lv),rows);
+ const area=study.baselineGame.sample.area;
+ let offset=0;
+ function page(){
+   const slice=x.examples.slice(offset,offset+12);
+   rows.replaceChildren();
+   if(offset>0)rows.append(action(t('← Iepriekšējie','← Previous'),()=>{offset-=12;page()}));
+   for(const r of slice){
+    const stamp=r.hits.find(c=>contains(area,c)).t;
+    rows.append(action(code(r)+'  ·  '+time(stamp,lv),()=>pick(r),'late-round'));
+   }
+   if(offset+12<x.late)rows.append(action(t('Nākamie →','Next →'),()=>{offset+=12;page()}));
+ }
+ page();
+}
+function miniature(parent,map,active,rows,demo,lv){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('role','img');svg.setAttribute('aria-label',map.name+' / '+active);
+ parent.append(svg);
+ draw(svg,{map,active,rows,demo,lv,density:false,chosen:-1,focus:false,selectZone:()=>{},pickPoint:()=>{},zoom:false,context:[],referencePoints:[]});
+ // Each SVG owns its paint servers, even with other map views in the DOM.
+ for(const node of svg.querySelectorAll('[id]')){
+  const old=node.id;node.id='review-'+old;
+  for(const key of ['clip-path','fill','stroke'])for(const el of svg.querySelectorAll('['+key+'="url(#'+old+')"]'))el.setAttribute(key,'url(#'+node.id+')');
+ }
+ for(const node of svg.querySelectorAll('[tabindex]')){node.removeAttribute('tabindex');node.removeAttribute('role')}
+}
+function selfPanel(box,{data,filter,lv,demo,inspect,habits}){
+ const t=copy(lv);
+ const entries=habits??teamHabits(data,filter);
+ const intro=ui('div','self-header');
+ intro.append(ui('div','lab-tag',t('Mūsu komanda','Our team')+'   /   '+filter.team),ui('h2','',t('Ko pretinieks var paredzēt?','What can they read about us?')),
+  ui('p','',habits?t('Katra spēlētāja biežāko zonu nosakām pirmajā sērijā un pārbaudām pārējās sērijās.','We take each player’s most frequent zone in the reference series and check it in the other series.'):t('Izvēlies savu komandu. Katram spēlētājam pirmās spēles biežāko zonu pārbaudām pārējās spēlēs.','Choose your team. We take each player’s most frequent zone in game one and check it in the other games.')));
+ box.replaceChildren(intro);
+ if(!entries.length){
+  box.append(ui('p','self-empty',habits?t('Vajag aktivizāciju pirmajā sērijā un salīdzināmu sēriju ar to pašu spēlētāju un spēju.','We need a cast in the reference series and another series with the same player and ability.'):t('Šai atlasei vajag vismaz divas saderīgas spēles ar vienu spēlētāju un spēju un lietojumu pirmajā spēlē.','Choose another team, map or side. We need an opening cast in the first game and a second game with the same player and ability.')));return;
+ }
+ const pane=ui('div','self-grid'),list=ui('div','habit-list card'),detail=ui('div','habit-detail card');
+ list.append(ui('h2','',t('Sākuma paradumi','Opening habits')+'  ·  0–20 s'),ui('small','',habits?t('Spēlētājs / spēja / zona · pārējās sērijas','Player / ability / origin · other series'):t('Spēlētājs / spēja / zona · pārējās spēles','Player / ability / origin · other games')));
+ const title=ui('div','habit-buttons');list.append(title);pane.append(list,detail);box.append(pane);
+ const select=h=>{
+  for(const b of title.children)b.setAttribute('aria-pressed',String(b.value===String(entries.indexOf(h))));
+  detail.replaceChildren();const head=ui('div','habit-head'),tag=ui('div');
+  tag.append(ui('div','lab-tag',h.recurrent?t('Atkārtojas','Recurring'):t('Jāpārbauda','Investigate')),ui('h2','',h.player+' · '+h.ability+' / '+h.zone));
+  head.append(tag,ui('strong','',h.rate+'%'));detail.append(head);
+  const proof=ui('div','habit-proof');
+  const metrics=[[h.rounds?t('Pirmā sērija','First series'):t('Pirmā spēle','First game'),h.base+'/'+h.baseTotal],[t('Pārējie raundi','Other rounds'),h.count+'/'+h.total],[h.rounds?t('Sērijas ar lietojumu','Series with a cast'):t('Spēles ar lietojumu','Games with a cast'),h.seen+'/'+h.games]];
+  for(const [label,v] of metrics){const g=ui('div');g.append(ui('strong','',v),ui('small','',label));proof.append(g)}
+  detail.append(proof);
+  const map=data.maps.find(m=>m.name===filter.map),area=map.zones.find(z=>z.name===h.zone);
+  const plot=ui('div','habit-map');detail.append(plot);
+  const rounds=(h.rounds??data.rounds.filter(r=>r.valid&&r.team===filter.team&&r.map===filter.map&&r.side===filter.side&&r.player===h.player&&r.ability===h.ability&&r.matchId!==h.first))
+   .map(r=>({...r,hits:(r.hits??r.casts).filter(c=>c.t>=0&&c.t<20&&contains(area,c))}));
+  miniature(plot,map,h.zone,rounds,demo,lv);
+  const text=h.recurrent?t('Pārbaudi citādu sākumu. Treniņā maini '+h.ability+' lietošanas laiku vai vietu. Salīdzini, vai pretinieks joprojām pārbauda '+h.zone+' tikpat agri.','Try a variation. In practice, change when or where '+h.player+' uses '+h.ability+'. Check whether opponents still clear '+h.zone+' as early.'):
+   h.total<10||h.games<2?t('Par maz spēļu vai raundu. Pārbaudi vēl vienu sēriju pirms taktikas maiņas.','Limited sample. Review another series before changing the setup.'):t('Stabils paradums nav konstatēts. Pārskati raundus ar atšķirīgu sākumu.','No consistent pattern here. Look at the rounds that broke the opening.');
+  detail.append(ui('h3','lab-tag',t('Treniņam','Practice call')),ui('p','',text),action(h.rounds?t('Skatīt sērijas →','Inspect series →'):t('Skatīt spēles →','Inspect games →'),()=>inspect(h),'accent'));
+ };
+ entries.forEach((h,i)=>{
+  const row=action('',()=>select(h),'habit-row');row.value=String(i);
+  const label=ui('div');label.append(ui('b','',h.player+'  ·  '+h.ability),ui('small','',h.zone+'   /   '+h.count+' '+t('no','of')+' '+h.total));
+  const pct=ui('b','habit-pct',h.rate+'%'),bar=ui('progress');bar.max=h.total;bar.value=h.count;
+  bar.setAttribute('aria-label',h.zone);row.append(label,pct,bar);title.append(row);
+ });
+ list.append(ui('p','habit-note',habits?t('Atkārtojas = vismaz 60% no 10 vai vairāk salīdzinājuma raundiem un lietojums vismaz divās citās sērijās.','Recurring means at least 60% across 10 or more comparison rounds, with a cast in at least two other series.'):t('Atkārtojas = vismaz 60% no 10 vai vairāk salīdzinājuma raundiem un lietojums vismaz divās citās spēlēs. Tā ir apskates prioritāte.','Recurring means at least 60% across 10 or more comparison rounds, with a cast in at least two other games. Use this to prioritize review.')));
+ select(entries.find(h=>h.player===filter.player&&h.ability===filter.ability)||entries[0]);
+}
+
+function coachSheet(box,{data,study,filter,lv,demo,map,source,side,period,onClose,selected}){
+ const t=copy(lv),x=lateEvidence(study,filter),ref=study.baselineGame;
+ const toolbar=ui('div','paper-tools');
+ const print=action(t('Drukāt / saglabāt PDF','Print / Save PDF'),()=>window.print(),'accent');print.id='printSheet';
+ toolbar.append(action(t('← Atpakaļ','← Back'),onClose),print);
+ const sheet=ui('article','paper');
+ box.replaceChildren(toolbar,sheet);
+ const mast=ui('div','sheet-mast');mast.append(ui('b','','TACTICAL VISION    /    05'),ui('span','',source+'    •    '+period));
+ sheet.append(mast,ui('h2','',filter.team+'   /   '+filter.map+'   ·   '+filter.zone),
+   ui('p','',filter.player+'   ·   '+filter.ability+'   ·   '+side));
+ const layout=ui('div','sheet-layout'),left=ui('div','sheet-chart'),right=ui('div','sheet-numbers');
+ layout.append(left,right);sheet.append(layout);
+ const rows=study.entries.filter(e=>e.series>0).flatMap(e=>e.sample.rounds);
+ const sample=rows.length?rows:ref?.sample.rounds||[];
+ const mapBox=ui('div','sheet-map');
+ left.append(mapBox,ui('small','',t('Dzeltenie punkti rāda spēlētāja pozīciju lietošanas brīdī.','Gold dots mark the player at activation. Landing positions are unknown.')));
+ miniature(mapBox,map,filter.zone,sample,demo,lv);
+ const add=(name,value)=>{const a=ui('div');a.append(ui('span','',name),ui('b','',value));right.append(a)};
+ add(t('Pirmā spēle','Reference')+' · '+(ref?.id||'—'),ref?.sample.total?ref.sample.count+' / '+ref.sample.total:'—');
+ add(t('Pārējās spēles','Other games')+' · '+study.sets,study.total?study.count+' / '+study.total:'—');
+ add(t('Izslēgti visās spēlēs','Excluded across games'),study.entries.reduce((n,e)=>n+e.sample.excluded,0));
+ if(x.opening&&study.total){add(t('Pirmās 5 s','First 5 s'),x.early.length+' / '+x.total);add(t('Pēc klusām 5 s','After a quiet 5 s'),x.quiet?x.late+' / '+x.quiet+'  ·  '+x.rate+'%':'—')}
+ right.append(ui('small','',t('Karte','Map')+' · '+(rows.length?t('Pārējās spēles','Other games'):t('Pirmā spēle','Reference'))));
+ const drill=ui('div','sheet-call');drill.append(ui('h3','',t('Treniņa uzdevums','Practice call')));
+ if(x.opening&&study.total&&ref?.sample.total){
+  drill.dataset.strength=x.strength;
+  drill.querySelector('h3').textContent+='  /  '+strengthLabel(x,lv);
+  drill.append(ui('b','',prescription(x,filter,lv)),ui('p','',context(x,lv)));
+  const parts=x.bySeries.slice(0,4).map(g=>{
+   const name=seriesLabel(g,lv);
+   const id=name.length>16?t('Sērija ','Series ')+g.series:name;
+   return id+' '+(g.quiet?g.late+'/'+g.quiet:'—');
+  });
+  if(x.bySeries.length>4)parts.push('+'+(x.bySeries.length-4));
+  drill.append(ui('p','sheet-split',t('Vēli / bez agras aktivizācijas','Late / quiet openings')+'  ·  '+parts.join('   ·   ')));
+ }else drill.append(ui('b','',t('Pārbaudi šo sākumu citā spēlē ar tiem pašiem filtriem.','Check this selection against another match with the same filters.')));
+ if(x.opening&&study.total){
+  const b=[0,0,0,0];
+  for(const r of rows){
+   const c=r.hits.find(p=>contains(ref.sample.area,p));
+   if(c)b[Math.floor(c.t/5)]++;
+  }
+  sheet.append(ui('h3','',t('Pirmā aktivizācija zonā · pārējās spēles','First cast from the zone · other games')));
+  const bars=ui('div','sheet-bars');
+  b.forEach((v,i)=>{
+   const item=ui('div'),pct=ui('progress');pct.max=study.total;pct.value=v;
+   const it=i*5+'–'+(i+1)*5+' s';
+   pct.setAttribute('aria-label',it);
+   item.append(ui('span','',it),ui('b','',v+' / '+study.total),pct);bars.append(item);
+  });
+  sheet.append(bars,ui('small','',t('Bez aktivizācijas zonā pirmajās 20 sekundēs','No cast from here in the first 20 s')+'  ·  '+(x.total-x.early.length-x.late)+' / '+x.total));
+ }
+ sheet.append(drill,ui('h3','',t('Raundi pārskatīšanai','Review queue')));
+ const area=map.zones.find(z=>z.name===filter.zone);
+ const unique=new Set();
+ const pair=replayOptions(data,filter,study,selected);
+ const titles=ui('div','sheet-row sheet-titles');
+ for(const heading of [t('Spēle / raunds','Game / round'),t('Laiks','Time'),t('Vieta','Origin'),t('Rezultāts','Result')])titles.append(ui('span','',heading));
+ sheet.append(titles);
+ const picks=[pair.choices[pair.left],pair.choices[pair.right],x.early[0],sample.find(r=>r.match),sample.find(r=>!r.match),...sample.slice(0,3)];
+ for(const r of picks){
+   if(!r||unique.size>=3)continue;
+   const key=JSON.stringify([r.matchId,r.round]);
+   if(unique.has(key))continue;
+   unique.add(key);
+   const p=ui('div','sheet-row'),match=r.hits.find(c=>contains(area,c)),at=match||r.hits[0];
+   const place=match?area.name:at?(map.zones.find(z=>contains(z,at))?.name||t('Ārpus apļa','Outside circle')):t('Nav lietojumu','No cast');
+   p.append(ui('b','',code(r)),ui('span','',at?time(at.t,lv):'—'),ui('span','',place),ui('span','',match?t('Zonā','In zone'):t('Izņēmums','Exception')));sheet.append(p);
+ }
+ if(!unique.size)sheet.append(ui('p','',t('Nav derīgu raundu.','No valid rounds.')));
+ sheet.append(ui('small','sheet-end',t('Katrs derīgais raunds skaitīts vienreiz. Biežums raksturo tikai izlasi. Tas neprognozē nākamo raundu.','Each eligible round counts once. These frequencies describe the sample only. They do not predict the next round.')));
+}
+
+return {latePanel,selfPanel,coachSheet};})();
+const {mountRehearsal,rehearsalExample}=(()=>{
+// Routes are hand-authored rehearsal instructions. There is deliberately no
+// connection from the match event stream to player movement.
+const colors=['#70f4ce','#75c4ff','#ff9779','#f6cc69','#d2acf9'];
+const clamp=(v,lo,hi)=>Math.max(lo,Math.min(v,hi));
+const copy=routes=>routes.map(({id,points})=>({id,points:points.map(p=>[...p])}));
+const seconds=n=>Number(n).toFixed(1)+' s';
+const limit=20;
+
+function rehearsalExample(map,filter,demo){
+ if(!demo||map.name!=='Foundry'||filter.team!=='Northstar'||filter.side!=='defense'||
+    filter.player!=='Vesper'||filter.ability!=='Tripwire')return [];
+ // Foundry map coordinates (top-left origin), including deliberate holds.
+ return [
+  [[248,368,0],[248,334,2],[201,328,4],[199,272,6],[191,242,8],[191,242,10],[197,212,12],[195,183,15],[195,183,17],[191,138,20]],
+  [[302,308,0],[300,260,3],[294,216,5],[269,212,7],[242,208,9],[242,208,12],[239,176,15],[235,157,18],[242,138,20]],
+  [[475,350,0],[474,308,3],[485,270,5],[488,204,7],[525,203,9],[553,197,11],[591,189,14],[591,189,18],[615,176,20]]
+ ].map((line,i)=>({id:i+1,points:line.map(([x,y,s])=>[x/840,y/440,s])}));
+}
+
+// A shared 20 s clock. A short eased ramp on each segment keeps direction
+// changes continuous, while the path never cuts across an authored corner.
+function routePosition(points,at){
+ if(!points.length)return null;
+ const i=points.findIndex(p=>p[2]>=at);
+ if(i<=0)return points[i===0?0:points.length-1].slice(0,2);
+ const a=points[i-1],b=points[i],f=(at-a[2])/(b[2]-a[2]);
+ const ramp=.17;
+ const travel=f<ramp?f*f/(2*ramp):f>1-ramp?(1-ramp)-(1-f)**2/(2*ramp):f-ramp/2;
+ const u=travel/(1-ramp);
+ return [a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
+}
+
+function addWaypoint(route,xy){
+ if(route.points.length>=24)return false;
+ const last=route.points.at(-1),time=last?Math.min(limit,last[2]+2):0;
+ if(last&&time<=last[2])return false;
+ route.points.push([clamp(xy[0],0,1),clamp(xy[1],0,1),time]);
+ return true;
+}
+function retimePoint(points,index,time){
+ if(!points[index]||!Number.isFinite(time))return false;
+ const min=index===0?0:Math.ceil(points[index-1][2]*2+1)/2;
+ const max=index===points.length-1?limit:Math.floor(points[index+1][2]*2-1)/2;
+ if(min>max)return false;
+ const next=clamp(Math.round(time*2)/2,min,max);
+ if(next===points[index][2])return false;
+ points[index][2]=next;return true;
+}
+function el(tag,cls='',text){
+ const n=document.createElement(tag);n.className=cls;
+ if(text!==undefined)n.textContent=text;return n;
+}
+function vec(tag,attrs={},text){
+ const n=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);
+ if(text!==undefined)n.textContent=text;
+ return n;
+}
+function key(label,name,handler,cls=''){
+ const n=el('button',cls,label);n.type='button';n.onclick=handler;
+ n.setAttribute('aria-label',name);n.title=name;return n;
+}
+function mountRehearsal({state,svg,host,editor,tools,t,lanesHost,change,selectTool,example}){
+ const wrap=el('div','rt-deck'),bar=el('div','rt-bar'),timeline=el('div','rt-rail');
+ const heading=el('div','rt-title');
+ const reset=key('↶',t('Atgriezties sākumā','Return to start'),()=>seek(0),'rt-reset');
+ const play=key('',t('Atskaņot plānu','Play plan'),toggle,'rt-play');
+ const clock=el('output','rt-clock','0.0 s');
+ const speed=key('1×',t('Atskaņošanas ātrums','Playback speed'),()=>{
+  rate=rate===1?2:rate===2 ? .5:1;speed.textContent=rate+'×';
+ },'rt-speed');
+ const seekBar=el('input','rt-seek');
+ seekBar.type='range';seekBar.min=0;seekBar.max=20;seekBar.step=.1;seekBar.value=0;
+ seekBar.setAttribute('aria-label',t('Plāna laiks sekundēs','Plan time in seconds'));
+ seekBar.oninput=()=>seek(+seekBar.value);
+ const marks=el('div','rt-marks');
+ for(let i=0;i<=20;i+=5)marks.append(el('span','',i+(i===20?' s':'')));
+ timeline.append(seekBar,marks);bar.append(play,reset,clock,timeline,speed);
+ const roster=el('div','rt-roster');
+ const players=colors.map((color,i)=>{
+  const n=key(String(i+1),t('Plānot maršrutu spēlētājam ','Edit route for player ')+(i+1),()=>{
+   selected=i+1;selectTool('route');
+  },'rt-player rt-c'+(i+1));
+  roster.append(n);return n;
+ });
+ heading.append(el('b','',t('Treniņa plāns','Rehearsal')),roster);
+ const caption=el('span','rt-caption',t('Numuri rāda plānotās kustības.','Numbers show planned movement.'));
+ heading.append(caption);
+ const undo=key('↶ '+t('Atsaukt','Undo'),t('Atsaukt maršruta izmaiņu','Undo route edit'),()=>{
+  pause();if(!history.length)return;
+  state.routes=history.pop();index=active().points.length-1;
+  redraw();change();
+ });
+ const clear=key(t('Dzēst ceļu','Clear path'),t('Dzēst šī spēlētāja maršrutu','Clear this player’s path'),()=>{
+  save();state.routes=state.routes.filter(r=>r.id!==selected);
+  index=-1;seek(0);redraw();change();
+ });
+ const empty=key(t('Visus','Clear all'),t('Noņemt visus maršrutus','Remove all routes'),()=>{
+  save();state.routes=[];index=-1;seek(0);redraw();change();
+ });
+ const restore=key(t('Paraugs','Example'),t('Atjaunot parauga maršrutus','Restore example routes'),()=>{
+  save();state.routes=copy(example);selected=1;index=active().points.length-1;seek(0);redraw();change();
+ });
+ const actions=el('div','rt-actions');
+ actions.append(undo,clear,empty);if(example.length)actions.append(restore);tools.append(actions);
+ const pointBox=el('div','rt-point'),pointLabel=el('span','rt-info');
+ const minus=key('−',t('Punktu pussekundi agrāk','Move point half a second earlier'),()=>shift(-.5));
+ const plus=key('+',t('Punktu pussekundi vēlāk','Move point half a second later'),()=>shift(.5));
+ const pointTime=el('b','rt-time');
+ const remove=key(t('Dzēst punktu','Remove point'),t('Dzēst izvēlēto punktu','Remove selected point'),()=>{
+  if(!active().points[index])return;
+  save();active().points.splice(index,1);
+  state.routes=state.routes.filter(r=>r.points.length);
+  index=Math.min(index,active().points.length-1);
+  seek(active().points[index]?.[2]??0);redraw();change();
+ });
+ const notice=el('span','rt-notice');
+ notice.setAttribute('role','status');
+ pointBox.append(pointLabel,minus,pointTime,plus,remove,notice);
+ editor.append(pointBox);
+ wrap.append(heading,bar);host.append(wrap);
+ const layer=vec('g',{'pointer-events':'none','aria-hidden':'true','class':'rt-overlay'});
+ let selected=1,index=-1,rate=1,now=0,playing=false,anim=0,last=0,editing=false,frame,drag=null,items=[],history=[];
+ const active=()=>state.routes.find(r=>r.id===selected)??{id:selected,points:[]};
+ function save(snapshot=copy(state.routes)){
+  history.push(snapshot);if(history.length>60)history.shift();
+ }
+ function shift(delta){
+  const line=active().points,p=line[index];if(!p)return;
+  const before=copy(state.routes);
+  if(retimePoint(line,index,p[2]+delta)){save(before);seek(p[2]);redraw();change()}
+ }
+ function pause(){
+  if(playing)cancelAnimationFrame(anim);
+  playing=false;play.textContent='▶';play.setAttribute('aria-pressed','false');
+  play.setAttribute('aria-label',play.title=t('Atskaņot plānu','Play plan'));
+ }
+ function seek(n){pause();now=clamp(n,0,20);paint()}
+ function tick(ms){
+  if(!playing)return;
+  now=Math.min(20,now+Math.max(0,ms-last)*rate/1000);last=ms;paint();
+  if(now>=20)pause();else anim=requestAnimationFrame(tick);
+ }
+ function toggle(){
+  if(playing){pause();return}
+  if(!state.routes.length)return;
+  if(editing)selectTool('inspect');
+  if(now>=20)now=0;
+  play.textContent='Ⅱ';play.setAttribute('aria-pressed','true');
+  play.setAttribute('aria-label',play.title=t('Pauze','Pause'));
+  last=performance.now();playing=true;anim=requestAnimationFrame(tick);
+ }
+ const tracks=el('div','rt-tracks');
+ tracks.append(el('div','rt-track-title',t('Plānotā kustība','Planned movement')));
+ const railRows=el('div','rt-track-rows');
+ tracks.append(railRows);lanesHost.append(tracks);
+ function rebuildTracks(){
+  railRows.replaceChildren();tracks.hidden=!state.routes.length;
+  for(const item of items){
+   const {id,points}=item.route;
+   const lane=el('div','rt-track rt-c'+id),who=el('b','',String(id));
+   const strip=vec('svg',{viewBox:'0 0 200 12',preserveAspectRatio:'none','aria-hidden':'true'});
+   strip.append(vec('rect',{x:0,y:3,width:200,height:6,rx:2,fill:'#243746'}));
+   for(let i=1;i<points.length;i++){
+    const [x,y,t1]=points[i-1],[u,v,t2]=points[i];
+    if(x===u&&y===v)continue;
+    strip.append(vec('rect',{x:10*t1,y:3,width:10*(t2-t1),height:6,fill:'currentColor',opacity:.68}));
+   }
+   for(const p of points)strip.append(vec('path',{d:'M'+p[2]*10+' 2v8',stroke:'currentColor','stroke-width':1.4}));
+   item.head=vec('path',{d:'M0 0v12',stroke:'#fff','stroke-width':2});
+   strip.append(item.head);
+   item.status=el('span','');lane.append(who,strip,item.status);
+   railRows.append(lane);
+  }
+ }
+ function paint(){
+  clock.textContent=seconds(now);seekBar.value=now.toFixed(1);
+  seekBar.setAttribute('aria-valuetext',clock.textContent);
+  for(const {marker,route,status,head} of items){
+   const {points}=route;
+   const i=points.findIndex(p=>p[2]>now);
+   const still=i<1||(points[i][0]===points[i-1][0]&&points[i][1]===points[i-1][1]);
+   const action=still?t('Pozīcijā','Holding'):t('Kustībā','Moving');
+   if(status.textContent!==action)status.textContent=action;
+   head.setAttribute('transform','translate('+clamp(now*10,1,199)+' 0)');
+   const [x,y]=project(routePosition(route.points,now));
+   marker.setAttribute('transform','translate('+x+' '+y+')');
+  }
+ }
+ function project([x,y]){return [frame.x+x*frame.width,frame.y+y*frame.height]}
+ function redraw(){
+  notice.textContent='';
+  const line=active().points,point=line[index];
+  pointLabel.textContent=t('Spēlētājs ','Player ')+selected+(point?t(' · Punkts ',' · Point ')+(index+1)+'/'+line.length:'');
+  pointTime.textContent=point?seconds(point[2]):'';
+  minus.hidden=plus.hidden=remove.hidden=pointTime.hidden=!point;
+  minus.disabled=!point||point[2]<=(line[index-1]?.[2]??-.5)+.5;
+  plus.disabled=!point||point[2]>=(line[index+1]?.[2]??20.5)-.5;
+  undo.disabled=!history.length;clear.disabled=!line.length;
+  empty.disabled=play.disabled=reset.disabled=speed.disabled=seekBar.disabled=!state.routes.length;
+  if(!state.routes.length)caption.textContent=t('Izvēlies numuru un atzīmē ceļu kartē.','Pick a number, then mark the route on the map.');
+  else caption.textContent=t('Numuri rāda plānotās kustības.','Numbers show planned movement.');
+  actions.hidden=editor.hidden=!editing;
+  players.forEach((b,i)=>{
+   b.setAttribute('aria-pressed',editing&&selected===i+1);
+   b.classList.toggle('has-route',state.routes.some(r=>r.id===i+1));
+  });
+  if(!frame)return;
+  layer.replaceChildren();items=[];
+  const dots=vec('g'),people=vec('g');
+  const radius=svg.viewBox.baseVal.height>440?18:13;
+  for(const r of state.routes){
+   const c=colors[r.id-1],current=editing&&selected===r.id;
+   const d=r.points.map((xy,i)=>(i?'L':'M')+project(xy).join(' ')).join(' ');
+   const style={d,fill:'none','stroke-linejoin':'round','stroke-linecap':'round'};
+   layer.append(vec('path',{...style,stroke:'#07131f','stroke-width':6,opacity:.8}),
+    vec('path',{...style,stroke:c,'stroke-width':current?3.5:2.6,'stroke-dasharray':current?'none':'6 6',opacity:editing&&!current ? .48:.98}));
+   r.points.forEach((p,i)=>{
+    const [cx,cy]=project(p);
+    if(current||i===0||i===r.points.length-1){
+     const isSelected=current&&index===i;
+     if(isSelected)dots.append(vec('circle',{cx,cy,r:radius+5,stroke:'#fff','stroke-width':2,fill:'none'}));
+     dots.append(vec('circle',{cx,cy,r:current?6:4,stroke:c,'stroke-width':2.5,fill:'#081422'}));
+    }
+   });
+   const marker=vec('g',{'data-player':r.id});
+   marker.append(vec('circle',{r:radius+5,fill:c,opacity:.14}),
+    vec('circle',{r:radius,fill:c,stroke:'#081523','stroke-width':2.4}),
+    vec('text',{x:0,y:radius*.39,'font-size':radius*1.14,'font-family':'Segoe UI, sans-serif','font-weight':800,'text-anchor':'middle',fill:'#071421'},String(r.id)));
+   people.append(marker);items.push({marker,route:r});
+  }
+  layer.append(dots,people);rebuildTracks();paint();
+ }
+ function add(xy){
+  const before=copy(state.routes),r=active();
+  if(!addWaypoint(r,xy)){
+   notice.textContent=t('Sasniegta robeža. Maini pēdējā punkta laiku vai dzēs punktu.','Limit reached. Retime the last point or remove one.');return;
+  }
+  save(before);if(r.points.length===1)state.routes.push(r);
+  index=r.points.length-1;seek(r.points[index][2]);redraw();change();
+ }
+ function cancel(){
+  if(!drag)return;
+  state.routes=drag.original;drag=null;redraw();
+ }
+ function down(xy){
+  pause();const origin=project(xy),line=active().points;
+  const scale=svg.getScreenCTM()?.a||1;
+  let hit=-1,nearest=clamp(13/scale,9,38);
+  line.forEach((v,i)=>{
+   const p=project(v),delta=Math.hypot(p[0]-origin[0],p[1]-origin[1]);
+   if(delta<=nearest){hit=i;nearest=delta}
+  });
+  drag={original:copy(state.routes),hit,xy,moved:false};
+  if(hit!==-1){index=hit;seek(line[hit][2]);redraw()}
+ }
+ function move(xy){
+  if(!drag||drag.hit<0)return;
+  if(!drag.moved&&Math.hypot((xy[0]-drag.xy[0])*frame.width,(xy[1]-drag.xy[1])*frame.height)<3)return;
+  drag.moved=true;
+  const p=active().points[drag.hit];
+  p[0]=xy[0];p[1]=xy[1];redraw();
+ }
+ function up(xy){
+  if(!drag)return;
+  move(xy);const finished=drag;drag=null;
+  if(finished.hit<0)add(xy);
+  else if(finished.moved){save(finished.original);redraw();change()}
+ }
+ function keyboard(e,xy){
+  const line=active().points;
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z')undo.click();
+  else if(e.key==='Delete'||e.key==='Backspace')remove.click();
+  else if(e.key==='+'||e.key==='=')shift(.5);
+  else if(e.key==='-')shift(-.5);
+  else if(e.key==='Enter'||e.key===' '){if(!e.repeat)add(xy)}
+  else if(e.key==='Escape'){cancel();selectTool('inspect')}
+  else if(['[',']'].includes(e.key)&&line.length){
+   index=clamp(index+(e.key===']'?1:-1),0,line.length-1);
+   seek(line[index][2]);redraw();
+  }else return false;
+  return true;
+ }
+ function mode(route){
+  cancel();pause();editing=route;
+  index=active().points.length-1;redraw();
+ }
+ const visibility=()=>{if(document.hidden)pause()};
+ const beforePrint=()=>pause();
+ document.addEventListener('visibilitychange',visibility);
+ globalThis.window?.addEventListener('beforeprint',beforePrint);
+ pause();redraw();
+ return {down,move,up,cancel,mode,keyboard,
+  attach(box){frame=box;svg.append(layer);redraw()},
+  reset(){history=[];selected=1;index=-1;seek(0);redraw()},
+  dispose(){cancel();pause();document.removeEventListener('visibilitychange',visibility);globalThis.window?.removeEventListener('beforeprint',beforePrint)}
+ };
+}
+return {mountRehearsal,rehearsalExample};})();
+const {mountPlaybook}=(()=>{
+// A strategy is a coach's sketch, deliberately separate from match data.
+// Scope in-memory libraries to the board object. Data reset replaces that object.
+const sessions=new WeakMap();
+const maxLines=240,maxNotes=6000,nameLimit=64;
+function ensure(valid,code='invalid'){if(!valid)throw Error(code)}
+function coord(n){return Number.isFinite(n)&&n>=0&&n<=1}
+function pair(p){
+ ensure(Array.isArray(p)&&p.length===2&&p.every(coord));
+ return [p[0],p[1]];
+}
+
+// Reconstruct the complete allowlist on both save and load. Never serialize
+// state wholesale or assign an object received from the browser to the board.
+function strategySnapshot(state,map){
+ const {zone,start,alternative,lines,notes,routes=[]}=state;
+ ensure(map.zones.some(z=>z.name===zone));
+ ensure([start,alternative].every(n=>[0,5,10,15].includes(n))&&start!==alternative);
+ ensure(Array.isArray(lines)&&typeof notes==='string');
+ ensure(lines.length<=maxLines&&notes.length<=maxNotes,'size');
+ ensure(Array.isArray(routes)&&routes.length<=5);
+ const seen=new Set();
+ return {zone,start,alternative,notes,lines:lines.map(({kind,a,b})=>{
+  ensure(kind==='arrow'||kind==='line');
+  return {kind,a:pair(a),b:pair(b)};
+ }),routes:routes.map(({id,points})=>{
+  ensure(Number.isInteger(id)&&id>=1&&id<=5&&!seen.has(id));
+  seen.add(id);
+  ensure(Array.isArray(points)&&points.length>=1&&points.length<=24);
+  let prev=-1;
+  return {id,points:points.map(p=>{
+   ensure(Array.isArray(p)&&p.length===3);
+   const [x,y,t]=p;
+   ensure(coord(x)&&coord(y)&&Number.isFinite(t)&&t>=0&&t<=20&&t>prev);
+   prev=t;return [x,y,t];
+  })};
+ })};
+}
+
+function memoryStore(){
+ const data=new Map();
+ return {get length(){return data.size},key:i=>[...data.keys()][i],getItem:k=>data.get(k)??null,
+  setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)};
+}
+function title(value){
+ ensure(typeof value==='string'&&value.trim()&&value.length<=nameLimit&&!/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/u.test(value),'name');
+ return value.trim();
+}
+
+// Each plan has its own key, so independent new saves never rewrite a shared
+// index. Edits and deletions compare the original record before committing.
+function strategyCatalog(store,prefix,map){
+ function read(){
+  const rows=[];let damaged=0;
+  for(let i=0;i<store.length;i++){
+   const key=store.key(i);
+   if(!key?.startsWith(prefix))continue;
+   const raw=store.getItem(key);
+   if(raw===null)continue;
+   try{
+    ensure(raw.length<=120000);
+    const {name,saved,plan}=JSON.parse(raw);
+    ensure(Number.isSafeInteger(saved)&&saved>0&&saved<8640000000000000);
+    rows.push({key,raw,name:title(name),saved,plan:strategySnapshot(plan,map)});
+   }catch{damaged++}
+  }
+  return {rows:rows.sort((a,b)=>b.saved-a.saved),damaged};
+ }
+ function verify(row){
+  ensure(row.key.startsWith(prefix)&&store.getItem(row.key)===row.raw,'conflict');
+ }
+ function save(value,state,existing){
+  const name=title(value),plan=strategySnapshot(state,map),saved=Date.now();
+  const key=existing?.key??prefix+crypto.getRandomValues(new Uint32Array(4)).join('-');
+  const raw=JSON.stringify({name,saved,plan});
+  ensure(raw.length<=120000,'size');
+  if(existing)verify(existing);
+  else ensure(store.getItem(key)===null,'conflict');
+  store.setItem(key,raw);
+  const row={key,raw,name,saved,plan};
+  verify(row);
+  return row;
+ }
+ return {read,save,open(row){verify(row);return strategySnapshot(row.plan,map)},
+  remove(row){verify(row);store.removeItem(row.key)}};
+}
+
+function element(tag,cls='',text){
+ const el=document.createElement(tag);el.className=cls;
+ if(text!==undefined)el.textContent=text;
+ return el;
+}
+function action(cls,label,fn){
+ const b=element('button',cls,label);b.type='button';b.onclick=fn;return b;
+}
+
+function mountPlaybook(container,{state,map,filter,t,privateView,demo,onLoad}){
+ const persistent=demo===true&&!privateView;
+ const scope=JSON.stringify([map.name,filter.team,filter.side,filter.player,filter.ability]);
+ const prefix='tactical-vision:playbook:1:'+scope+':';
+ const id=(persistent?'demo':privateView?'private':'import')+scope;
+ if(!sessions.has(state))sessions.set(state,new Map());
+ const session=sessions.get(state);
+ function signature(){
+  try{return JSON.stringify(strategySnapshot(state,map))}catch{return null}
+ }
+ if(!session.has(id))session.set(id,{name:'',selected:null,baseline:signature(),baseName:'',open:false});
+ const draft=session.get(id);
+ let store;
+ if(persistent&&!draft.volatile){
+  try{store=window.localStorage;void store.length}catch{store=null}
+ }
+ const local=!!store;
+ if(!store)store=draft.volatile??=memoryStore();
+ const catalog=strategyCatalog(store,prefix,map);
+ const root=element('section','pb card'),bar=element('div','pb-bar');
+ root.setAttribute('aria-label',t('Stratēģiju bibliotēka','Strategy library'));
+ const name=element('input','pb-name');
+ name.value=draft.name;name.maxLength=nameLimit;name.autocomplete='off';name.spellcheck=false;
+ name.placeholder=t('Plāna nosaukums','Plan name');
+ name.setAttribute('aria-label',name.placeholder);
+ const status=element('span','pb-status'),feedback=element('div','pb-feedback');
+ feedback.setAttribute('role','status');
+ const panel=element('div','pb-panel'),list=element('div','pb-list'),prompt=element('div','pb-confirm');
+ panel.id='pb-library';prompt.hidden=true;
+ const heading=element('div','pb-info');
+ const storageText=local?t('Šajā pārlūkā','This browser'):persistent?
+  t('Krātuve bloķēta · tikai cilnē','Storage unavailable · tab only'):t('Tikai šajā cilnē','This tab only');
+ const detail=local?t('Plāni saglabājas šajā pārlūkā, līdz izdzēsīsi tos vai pārlūka datus.',
+   'Plans stay in this browser until you delete them or clear site data.'):
+  t('Plāni ir tikai atmiņā. Pārlādējot lapu vai atiestatot datus, tie pazudīs.',
+   'Plans stay in memory only. Reloading or replacing the data clears them.');
+ const hint=element('p','',detail);status.title=detail;
+ const toggle=action('pb-toggle outline','',()=>{
+  draft.open=!draft.open;cancel();render();
+ });
+ toggle.setAttribute('aria-controls',panel.id);
+ const add=action('pb-save accent',t('Saglabāt jaunu','Save new'),()=>save());
+ bar.append(name,add,toggle,status);
+ heading.append(element('strong','',[map.name,filter.team,filter.side==='defense'?t('Aizsardzība','Defense'):t('Uzbrukums','Attack'),filter.player,filter.ability].join(' · ')),hint);
+ panel.append(heading,list);
+ root.append(bar,feedback,prompt,panel);
+ container.replaceChildren(root);
+
+ let disposed=false,dirty=false,stale=false,pending;
+ function message(text='',problem=false){
+  feedback.textContent=text;feedback.hidden=!text;
+  feedback.classList.toggle('pb-warning',problem);
+ }
+ function refresh(){
+  const sig=signature();
+  if(!prompt.hidden&&pending!==sig)cancel();
+  dirty=sig===null||sig!==draft.baseline||name.value!==draft.baseName;
+  const label=stale?t('Mainīts citā cilnē','Changed elsewhere'):dirty?t('Nesaglabāts','Unsaved'):draft.selected?t('Saglabāts','Saved'):'';
+  const text=[label,storageText].filter(Boolean).join(' · ');
+  if(status.textContent!==text){
+   status.textContent=text;status.classList.toggle('pb-warning',dirty||stale||!local);
+   if(dirty)message();
+  }
+ }
+ function cancel(){pending=undefined;prompt.hidden=true;prompt.onkeydown=null;prompt.replaceChildren()}
+ function confirmAction(question,accept,back,fn){
+  const reject=action('outline',t('Atcelt','Cancel'),()=>{cancel();back.focus()});
+  const yes=action('pb-confirm-yes outline',accept,()=>{cancel();fn()});
+  prompt.replaceChildren(element('strong','',question),yes,reject);
+  pending=signature();prompt.hidden=false;
+  prompt.onkeydown=e=>{if(e.key==='Escape')reject.click()};
+  reject.focus();
+ }
+ function report(e){
+  const messages={
+   name:t('Ievadi plāna nosaukumu.','Enter a plan name.'),
+   size:t('Vienā plānā var glabāt līdz 240 līnijām un 6000 piezīmju rakstzīmēm.','Limit each plan to 240 lines and 6,000 note characters.'),
+   conflict:t('Plāns ir mainīts citā cilnē. Saglabā savu versiju kā jaunu plānu.','Another tab changed this plan. Save your version as a new plan.'),
+   invalid:t('Pārbaudi maršruta punktus un intervālus.','Check route points and time windows.')
+  };
+  message(Object.hasOwn(messages,e?.message)?messages[e.message]:t('Neizdevās piekļūt krātuvei. Pārbaudi pārlūka atļaujas un brīvo vietu.',
+   'Storage action failed. Check browser permissions and space.'),true);
+ }
+ function remember(row){
+  draft.name=draft.baseName=name.value=row.name;
+  draft.selected=row;draft.baseline=JSON.stringify(row.plan);
+  stale=false;cancel();render();
+ }
+ // Web Locks serialize simultaneous edits to the same plan across tabs.
+ function edit(row,fn){
+  const run=()=>{
+   if(disposed)return;
+   try{fn()}catch(e){render();report(e)}
+  };
+  if(row&&local&&window.navigator?.locks)return window.navigator.locks.request(row.key,run).catch(report);
+  run();
+ }
+ function save(row){
+  edit(row,()=>{
+   const value=name.value.trim();
+   if(!value){name.focus();report(Error('name'));return}
+   const saved=catalog.save(value,state,row);
+   remember(saved);name.focus();
+   message(t('Saglabāts','Saved')+' · '+saved.name+' · '+storageText);
+  });
+ }
+ function createRow(row){
+  const current=draft.selected?.key===row.key;
+  const line=element('div','pb-row'+(current?' pb-current':''));
+  const info=element('div','pb-meta'),p=row.plan;
+  const stamp=new Date(row.saved).toLocaleString(t('lv-LV','en-GB'),{dateStyle:'short',timeStyle:'short'});
+  info.append(element('strong','',row.name),element('small','',[
+   p.zone,p.start+'–'+(p.start+5)+' s / '+p.alternative+'–'+(p.alternative+5)+' s',
+   t('Maršruti ','Routes ')+p.routes.length,stamp].join(' · ')));
+  function load(){
+   try{
+    const snapshot=catalog.open(row);
+    draft.open=false;remember(row);onLoad(snapshot);
+    if(!disposed){refresh();toggle.focus();message(t('Atvērts','Opened')+' · '+row.name)}
+   }catch(e){render();report(e)}
+  }
+  const open=action('pb-open outline',t('Atvērt','Open'),()=>{
+   refresh();
+   if(dirty||stale)confirmAction(t('Aizstāt nesaglabātās izmaiņas ar plānu “','Replace unsaved changes with “')+row.name+'”?',open.textContent,open,load);
+   else load();
+  });
+  const remove=action('pb-delete',t('Dzēst','Delete'),()=>{
+   confirmAction(t('Dzēst plānu “','Delete plan “')+row.name+'”?',remove.textContent,remove,()=>edit(row,()=>{
+    catalog.remove(row);
+    if(current){draft.selected=null;draft.baseName='';draft.baseline=null}
+    render();toggle.focus();message(t('Dzēsts','Deleted')+' · '+row.name);
+   }));
+  });
+  line.append(info,open);
+  if(current&&!stale){
+   const update=action('pb-update outline',t('Atjaunināt','Update'),()=>{
+    confirmAction(t('Pārrakstīt “','Overwrite “')+row.name+t('” ar pašreizējo plānu?','” with the current plan?'),update.textContent,update,()=>save(row));
+   });
+   line.append(update);
+  }
+  line.append(remove);return line;
+ }
+ function render(){
+  cancel();
+  let data;
+  try{data=catalog.read()}catch(e){report(e)}
+  const rows=data?.rows||[];
+  stale=!!draft.selected&&!rows.some(r=>r.key===draft.selected.key&&r.raw===draft.selected.raw);
+  refresh();
+  toggle.textContent=t('Bibliotēka','Library')+' · '+(data?rows.length:'—')+(draft.open?'  ⌃':'  ⌄');
+  toggle.setAttribute('aria-expanded',String(draft.open));
+  panel.hidden=!draft.open;
+  if(!draft.open)return;
+  list.replaceChildren();
+  if(data?.damaged)list.append(element('p','pb-warning',t('Bojāti plāni atstāti neskarti. Skaits ','Damaged plans left untouched · ')+data.damaged));
+  if(!rows.length&&data)list.append(element('p','pb-empty',t('Šai atlasei vēl nav saglabātu plānu.','No saved plans for this selection yet.')));
+  for(const row of rows)list.append(createRow(row));
+ }
+ name.oninput=()=>{draft.name=name.value;message();cancel();refresh()};
+ name.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();save()}};
+ const sync=e=>{
+  if(e.storageArea&&e.storageArea!==store)return;
+  if(e.key===null||e.key?.startsWith(prefix)){render();message(t('Bibliotēka mainīta citā cilnē.','Library changed in another tab.'),stale)}
+ };
+ if(local)window.addEventListener('storage',sync);
+ message();render();
+ return {refresh,dispose(){disposed=true;if(local)window.removeEventListener('storage',sync)}};
+}
+
+return {mountPlaybook};})();
+const {mountBoard}=(()=>{
+
+
+
+
+const starts=[0,5,10,15];
+const span=n=>n+'–'+(n+5)+' s';
+
+// compareGames has already matched identities, deduplicated games and excluded
+// invalid rows. The board has its own opening clock, independent of Scout's
+// time filter. Keep zero-use observations in the denominator of both windows.
+function boardEvidence(study,zone,start,alternative){
+ if(!starts.includes(start)||!starts.includes(alternative)||start===alternative)throw RangeError('timing');
+ const sample=()=>({total:0,excluded:0,both:0,sets:new Set(),gameIds:new Set(),windows:[start,alternative].map(from=>({from,count:0,origins:[],example:null}))});
+ const reference=sample(),comparison=sample();
+ for(const entry of study.entries){
+  const group=entry.series===0?reference:comparison;
+  group.excluded+=entry.sample.excluded;
+  if(entry.sample.total)group.sets.add(entry.series);
+  for(const row of entry.sample.rounds){
+   group.gameIds.add(row.matchId);
+   group.total++;
+   let matched=0;
+   for(const w of group.windows){
+    const hits=row.casts.filter(c=>c.t>=w.from&&c.t<w.from+5&&contains(zone,c));
+    if(!hits.length)continue;
+    w.count++;
+    matched++;
+    w.example??={...row,hits,match:true,zone:zone.name,from:w.from,to:w.from+5};
+    w.origins.push(...hits);
+   }
+   if(matched===2)group.both++;
+  }
+ }
+ return {reference,comparison,shown:comparison.total?comparison:reference,
+  limited:!reference.total||comparison.sets.size<2||comparison.total<10};
+}
+
+const html=(tag,cls='',text)=>{
+ const el=document.createElement(tag);el.className=cls;
+ if(text!==undefined)el.textContent=text;
+ return el;
+};
+const vector=(tag,values={})=>{
+ const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [key,value] of Object.entries(values))el.setAttribute(key,value);
+ return el;
+};
+function button(label,fn,cls='outline'){
+ const b=html('button',cls,label);b.type='button';b.onclick=fn;return b;
+}
+function control(label,options,initial,change){
+ const field=html('label','tb-control',label),select=html('select');
+ for(const [key,text] of options){
+  const option=html('option','',text);
+  option.value=key;select.append(option);
+ }
+ select.value=initial;
+ select.onchange=()=>change(select.value);
+ field.append(select);
+ return {field,select};
+}
+
+// The XY renderer changes its margins on narrow screens. Keep annotations in
+// fractions of the actual map rectangle so they follow the same projection.
+function plotFrame(svg,demo){
+ if(demo)return {x:0,y:0,width:840,height:440};
+ const rect=svg.querySelector('clipPath rect');
+ return Object.fromEntries(['x','y','width','height'].map(key=>[key,Number(rect.getAttribute(key))]));
+}
+const clamp=v=>Math.min(1,Math.max(0,v));
+function drawTools(svg,tools,hint,state,t,host,editor,lanesHost,change,example){
+ let rehearsal;
+ let tool='inspect',anchor=null,pointer=null,cursor=[.5,.5],frame;
+ const layer=vector('g',{'pointer-events':'none','aria-hidden':'true'});
+ const choices=html('div','switch');
+ const labels=[['inspect',t('Zona','Zone')],['arrow',t('Bulta','Arrow')],['line',t('Līnija','Line')],['route',t('Maršruts','Route')]];
+ const modes=labels.map(([id,label])=>{
+  const b=button(label,()=>setTool(id),'');
+  choices.append(b);
+  return [id,b];
+ });
+ const undo=button(t('Atsaukt','Undo'),()=>{
+  if(!anchor)state.lines.pop();
+  cancel();change();
+ });
+ const clear=button(t('Dzēst zīmējumu','Clear drawing'),()=>{
+  state.lines.length=0;
+  cancel();change();
+ });
+ tools.append(choices,undo,clear);
+ rehearsal=mountRehearsal({state,svg,host,editor,tools,t,lanesHost,change,selectTool:setTool,example});
+ function setTool(id){
+  tool=id;
+  undo.hidden=clear.hidden=id==='route';rehearsal.mode(id==='route');
+  svg.classList.toggle('tb-drawing',id!=='inspect');
+  svg.setAttribute('tabindex',id==='inspect'?-1:0);
+  for(const [mode,b] of modes)b.setAttribute('aria-pressed',mode===id);
+  cancel();
+ }
+ function cancel(){pointer=null;anchor=null;rehearsal?.cancel();paint()}
+ function paint(){
+  undo.disabled=clear.disabled=!state.lines.length&&!anchor;
+  hint.textContent=tool==='route'
+   ?t('Klikšķini kartē, lai pievienotu punktus. Velc, lai tos pārvietotu. Izvēlies punktu, lai mainītu laiku.','Click to add points. Drag to move them. Select a point to change its time.')
+   :tool==='inspect'
+   ?t('Izvēlies spēlētāja numuru, lai mainītu maršrutu. Spēju aktivizācijas punkti paliek nemainīgi.','Choose a player number to edit a route. Cast markers stay fixed during rehearsal.')
+   :t('Velc vai atzīmē divus punktus. Tastatūrā lieto bultiņas un Enter. Esc atceļ.','Drag or mark two points. Use arrow keys and Enter on the map. Esc cancels.');
+  if(!frame)return;
+  layer.replaceChildren();
+  const project=([x,y])=>[frame.x+x*frame.width,frame.y+y*frame.height];
+  function stroke({a,b,kind},pending){
+   const [x,y]=project(a),[u,v]=project(b);
+   const attrs={x1:x,y1:y,x2:u,y2:v,'stroke-linecap':'round'};
+   const g=vector('g',{opacity:pending ? .7 : 1});
+   g.append(vector('line',{...attrs,stroke:'#08141f','stroke-width':8}),
+    vector('line',{...attrs,stroke:'#76f3cb','stroke-width':4,'stroke-dasharray':kind==='line'?'9 8':'none'}));
+   if(kind==='arrow')g.append(vector('path',{d:'M0 0 L-17 -8 L-14 0 L-17 8 Z',
+     fill:'#76f3cb',stroke:'#76f3cb','stroke-width':2,transform:'translate('+u+' '+v+') rotate('+Math.atan2(v-y,u-x)*180/Math.PI+')'}));
+   layer.append(g);
+  }
+  state.lines.forEach(s=>stroke(s,false));
+  if(anchor&&tool!=='route')stroke({a:anchor,b:cursor,kind:tool},true);
+  if(tool!=='inspect'&&(tool!=='route'||pointer===null)){
+   const [x,y]=project(cursor);
+   layer.append(vector('circle',{cx:x,cy:y,r:10,stroke:'#76f3cb','stroke-width':2.5,fill:'#0d232b99'}),
+    vector('path',{d:'M-16 0h32M0 -16v32',stroke:'#fff',transform:'translate('+x+' '+y+')'}));
+  }
+ }
+ function updateCursor(e){
+  const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  cursor=[clamp((pt.x-frame.x)/frame.width),clamp((pt.y-frame.y)/frame.height)];
+ }
+ function commit(){
+  if(!anchor)anchor=cursor;
+  else if(Math.hypot((cursor[0]-anchor[0])*frame.width,(cursor[1]-anchor[1])*frame.height)>3){
+   state.lines.push({kind:tool,a:anchor,b:cursor});change();
+   anchor=null;
+  }
+  paint();
+ }
+ svg.onpointerdown=e=>{
+  if(tool==='inspect'||e.button!==0||pointer!==null)return;
+  e.preventDefault();svg.focus({preventScroll:true});svg.setPointerCapture(e.pointerId);
+  updateCursor(e);pointer=e.pointerId;
+  if(tool==='route')rehearsal.down(cursor);else anchor??=cursor;paint();
+ };
+ svg.onpointermove=e=>{
+  if(tool==='inspect'||(pointer!==null&&pointer!==e.pointerId))return;
+  updateCursor(e);if(tool==='route'&&pointer!==null)rehearsal.move(cursor);paint();
+ };
+ svg.onpointerup=e=>{
+  if(pointer!==e.pointerId)return;
+  updateCursor(e);pointer=null;
+  if(tool==='route'){rehearsal.up(cursor);paint()}else commit();
+ };
+ svg.onpointercancel=cancel;
+ svg.addEventListener('click',e=>{if(tool!=='inspect')e.stopPropagation()},true);
+ svg.onkeydown=e=>{
+  if(tool==='inspect'||e.target!==svg)return;
+  if(tool==='route'&&rehearsal.keyboard(e,cursor)){e.preventDefault();return}
+  const offset={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key];
+  if(offset){
+   const step=e.shiftKey ? .005 : .025;
+   cursor=cursor.map((n,i)=>clamp(n+offset[i]*step));paint();
+  }else if(e.key==='Escape')cancel();
+  else if(e.key==='Enter'||e.key===' '){if(!e.repeat)commit()}
+  else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z')undo.click();
+  else return;
+  e.preventDefault();
+ };
+ setTool('inspect');
+ return {
+  attach(rect){frame=rect;rehearsal.attach(rect);svg.append(layer);paint()},
+  reset(){setTool('inspect');rehearsal.reset()},
+  dispose(){rehearsal.dispose()}
+ };
+}
+
+// Match games to the sample shown above. A teammate may have a different
+// number of valid observations, even within those same games.
+function teamCasts(details,allData,filter,zone,shown,t){
+ const heading=filter.team+' · '+t('Pārējās spēju aktivizācijas','Additional ability casts')+' / '+zone.name;
+ const summary=html('summary','',heading),content=html('div','tb-roster');
+ details.replaceChildren(summary,content);
+ details.ontoggle=()=>{
+  if(!details.open||content.children.length)return;
+  const groups=new Map();
+  for(const row of allData.rounds){
+   if(!row.valid||!shown.gameIds.has(row.matchId)||row.team!==filter.team||
+    row.map!==filter.map||row.side!==filter.side)continue;
+   if(row.player===filter.player&&row.ability===filter.ability)continue;
+   const key=JSON.stringify([row.player,row.ability]);
+   if(!groups.has(key))groups.set(key,{name:row.player+' · '+row.ability,total:0,counts:[0,0]});
+   const group=groups.get(key);
+   group.total++;
+   shown.windows.forEach(({from},i)=>{
+    if(row.casts.some(c=>c.t>=from&&c.t<from+5&&contains(zone,c)))group.counts[i]++;
+   });
+  }
+  const visible=[...groups.values()].filter(g=>g.counts.some(Boolean));
+  if(!visible.length){
+   content.append(html('p','tb-small',t('Šajos intervālos no zonas nav citu reģistrētu aktivizāciju.','No other casts recorded from this zone in either window.')));
+   return;
+  }
+  const table=html('table'),head=html('thead'),titles=html('tr'),body=html('tbody');
+  table.setAttribute('aria-label',heading);
+  titles.append(html('th','',t('Spēlētājs · Spēja','Player · Ability')));
+  const colors=['tb-gold','tb-purple'];
+  shown.windows.forEach(({from},i)=>titles.append(html('th',colors[i],span(from))));
+  head.append(titles);
+  for(const group of visible){
+   const line=html('tr');
+   line.append(html('th','',group.name));
+   group.counts.forEach((count,i)=>line.append(html('td',colors[i],count+' / '+group.total)));
+   body.append(line);
+  }
+  table.append(head,body);
+  content.append(html('p','tb-small',t(
+   'Tās pašas spēles. Katrai spējai rādīti raundi ar aktivizāciju no zonas pret visiem tās derīgajiem raundiem.',
+   'Same games. Each fraction shows rounds with a cast from this zone out of eligible rounds for that player and ability.')),table);
+ };
+ if(details.open)details.ontoggle();
+}
+
+function mountBoard(container,{data,allData=data,filter,lv,demo,privateView,study,state,onPick}){
+ const t=(a,b)=>lv?a:b;
+ const map=data.maps.find(m=>m.name===filter.map);
+ if(!map){container.replaceChildren();return}
+ if(state.map!==map.name){
+  Object.assign(state,{map:map.name,lines:[],zone:filter.zone,notes:'',routes:null});
+ }
+ if(!map.zones.some(z=>z.name===state.zone))state.zone=map.zones[0].name;
+ state.lines??=[];state.notes??='';
+ const example=rehearsalExample(map,filter,demo&&!privateView);
+ state.routes??=example.map(r=>({id:r.id,points:r.points.map(a=>[...a])}));
+ state.start??=0;state.alternative??=10;
+ const side=filter.side==='defense'?t('Aizsardzība','Defense'):t('Uzbrukums','Attack');
+ const board=html('section','tb'),header=html('div','tb-head');
+ const title=html('div');
+ title.append(html('div','lab-tag',t('Taktikas simulators · 0–20 s','Tactical simulator · 0–20 s')),
+  html('h2','',t('Plāno uzbrukumu','Plan an attack')),
+  html('p','',[filter.map,filter.team,filter.player,filter.ability,side].join('  /  ')));
+ const fields=html('div','tb-fields');
+ const chooseZone=name=>{state.zone=zone.select.value=name;refresh()};
+ const zone=control(t('Ieejas zona','Entry zone'),map.zones.map(z=>[z.name,z.name]),state.zone,chooseZone);
+ const times=starts.map(s=>[s,span(s)]);
+ function chooseTime(key,other,value){
+  if(Number(value)===state[other])state[other]=state[key];
+  state[key]=Number(value);
+  primary.select.value=state.start;
+  alt.select.value=state.alternative;
+  refresh();
+ }
+ const primary=control(t('Plāns','Plan'),times,state.start,v=>chooseTime('start','alternative',v));
+ const alt=control(t('Alternatīva','Alternative'),times,state.alternative,v=>chooseTime('alternative','start',v));
+ fields.append(zone.field,primary.field,alt.field);
+ header.append(title,fields);
+ const layout=html('div','tb-layout'),left=html('div','card tb-map');
+ const tools=html('div','tb-tools'),hint=html('p','tb-hint');
+ const svg=vector('svg',{class:'tb-plot',role:'group','aria-label':t('Taktikas karte','Tactical map')});
+ const legend=html('div','tb-key');
+ const lanesHost=html('div','rt-lanes'),deck=html('div','rt-host'),editor=html('div','rt-editor'),shelf=html('div','tb-shelf');
+ let library;
+ const change=()=>library?.refresh();
+ const ink=drawTools(svg,tools,hint,state,t,deck,editor,lanesHost,change,example);
+ left.append(tools,editor,svg,deck,legend,hint);
+ const right=html('section','card tb-evidence');right.setAttribute('aria-live','polite');
+ layout.append(left,right);
+ const notes=html('label','card tb-notes',t('Komandas piezīmes','Team notes'));
+ const input=html('textarea');
+ input.rows=2;input.autocomplete='off';input.spellcheck=false;input.value=state.notes;
+ input.placeholder=t('Kas dod signālu, kurš piesedz otru ieeju?','Who calls the entry? Who covers the other lane?');
+ input.maxLength=6000;input.oninput=()=>{state.notes=input.value;change()};
+ notes.append(html('small','',t('Piezīmes, zīmējumi un maršruti ir daļa no plāna. Saglabā izmaiņas bibliotēkā.','Notes, drawings and routes are part of your plan. Save changes to the library.')),input);
+ const team=html('details','card tb-team');
+ board.append(header,shelf,layout,notes,team);
+ container.replaceChildren(board);
+ const context=privateView?data.rounds.filter(r=>r.valid&&r.map===map.name).flatMap(r=>r.casts):[];
+ let evidence;
+ function decorate(){
+  // The hidden Scout SVG shares a document with this map.
+  for(const node of svg.querySelectorAll('[id]'))node.id='tb-'+node.id;
+  for(const key of ['fill','clip-path'])for(const n of svg.querySelectorAll('['+key+'^="url(#"]')){
+   n.setAttribute(key,n.getAttribute(key).replace('url(#','url(#tb-'));
+  }
+  svg.querySelector('desc')?.remove();
+  const box=plotFrame(svg,demo);
+  const [l,b,r,top]=map.bounds;
+  const scale=svg.viewBox.baseVal.height>440?8:5;
+  // Batched paths retain all activation positions even for dense imports.
+  evidence.shown.windows.forEach(({origins},i)=>{
+   if(!origins.length)return;
+   const d=origins.map(p=>{
+    const x=box.x+(p.x-l)/(r-l)*box.width,y=box.y+(top-p.y)/(top-b)*box.height;
+    return i?'M'+x+' '+(y-scale*1.6)+'l'+scale*1.6+' '+scale*1.6+' -'+scale*1.6+' '+scale*1.6+' -'+scale*1.6+' -'+scale*1.6+'Z':'M'+x+' '+y+'h0';
+   }).join('');
+   const mark=vector('g',{'pointer-events':'none','stroke-linejoin':'round','stroke-linecap':'round',fill:'none'});
+   const width=i?3:scale*2;
+   mark.append(vector('path',{d,stroke:'#101722','stroke-width':width+2}),
+    vector('path',{d,stroke:i?'#c6acff':'#ffce81','stroke-width':width}));
+   svg.append(mark);
+  });
+  ink.attach(box);
+ }
+ // draw() also redraws imported axes at its compact-width breakpoint.
+ const observer=new MutationObserver(decorate);
+ function refresh(){
+  const area=map.zones.find(z=>z.name===state.zone);
+  evidence=boardEvidence(study,area,state.start,state.alternative);
+  teamCasts(team,allData,filter,area,evidence.shown,t);
+  const {reference,comparison,shown,limited}=evidence;
+  observer.disconnect();
+  draw(svg,{map,demo,active:state.zone,rows:[],chosen:-1,lv,context,selectZone:chooseZone});
+  decorate();
+  observer.observe(svg,{attributes:true,attributeFilter:['viewBox']});
+  legend.replaceChildren(html('span','tb-gold','●  '+span(state.start)),html('span','tb-purple','◇  '+span(state.alternative)),
+   html('span','',t('Spējas aktivizācijas vietas','Ability cast origins')),html('span','tb-mint',t('↗  Tavs plāns','↗  Your plan')));
+  if(context.length)legend.append(html('span','',t('Fons · visi derīgie lietojumi sākotnējā kartē','Background · valid casts on the reference map')));
+  const scope=!shown.total?t('Nav datu','No data'):shown===comparison
+   ?(privateView?t('Citas sērijas','Other series'):t('Citas spēles','Other games'))+' · '+shown.sets.size
+   :t('Tikai atskaites dati','Reference only');
+  right.replaceChildren(html('div','lab-tag',scope+'  /  '+state.zone),
+   html('h2','',t('Raundi ar aktivizāciju zonā','Rounds with a cast from here')));
+  for(const [i,w] of shown.windows.entries()){
+   const row=html('div','tb-row '+(i?'tb-purple':'tb-gold'));
+   const label=html('div','tb-window',i?t('Alternatīva','Alternative'):t('Plāns','Plan'));
+   label.append(html('b','',span(w.from)));
+   const score=html('strong','',shown.total?w.count+' / '+shown.total:'—');
+   const rate=shown.total?Math.round(w.count*100/shown.total)+'%':'—';
+   const meter=html('progress');meter.value=w.count;meter.max=shown.total||1;
+   meter.setAttribute('aria-label',span(w.from)+' · '+rate);
+   row.append(label,score,html('b','tb-rate',rate),meter);
+   if(w.example){
+    const r=w.example;
+    const review=button(t('Skatīt ','Review ')+r.matchId+' / R'+r.round+'  ↗',()=>onPick(r),'tb-review');
+    review.setAttribute('aria-label',review.textContent+' · '+span(w.from));row.append(review);
+   }
+   right.append(row);
+  }
+  const both=t('Abos intervālos ','In both windows ')+shown.both+t(' · Izslēgti ',' · Excluded ')+shown.excluded;
+  right.append(html('p','tb-small',both));
+  if(shown===comparison){
+   const counts=reference.windows.map(w=>span(w.from)+'  '+w.count+'/'+reference.total).join('   ·   ');
+   right.append(html('p','tb-small',reference.total?t('Atskaites dati · ','Reference · ')+counts:t('Nav derīgu atskaites raundu.','No valid reference rounds.')));
+  }
+  const practice=html('div','tb-drill');
+  practice.append(html('b','',t('Treniņa uzdevums','Practice drill')));
+  const [a,b]=shown.windows;
+  const more=a.count>b.count?a:b;
+  if(shown.total){
+   const delta=Math.abs(a.count-b.count);
+   const comparisonText=delta
+    ?t(span(more.from)+' intervālā aktivizācija reģistrēta biežāk. Raundu starpība ir '+delta+'.',
+      'A cast was recorded in '+delta+' more '+(delta===1?'round':'rounds')+' during '+span(more.from)+'.')
+    :t('Abos intervālos raundu skaits sakrīt.','The same number of rounds had a cast in each window.');
+   practice.append(html('p','',comparisonText));
+  }
+  const drill=!shown.total?t('Izvēlies spēlētāju ar derīgiem raundiem.','Select a player with eligible rounds.'):
+   t('Izmēģiniet ieeju zonā '+state.zone+' divreiz ('+a.from+' s un '+b.from+' s). Abās reizēs viens spēlētājs piesedz otru ieeju.',
+    'Rehearse entering '+state.zone+' at '+a.from+' s and '+b.from+' s. Assign one player to cover the second lane both times.');
+  practice.append(html('p','',drill));
+  if(limited&&shown.total)practice.append(html('small','',comparison.total
+   ?t('Ierobežoti dati. Pārbaudiet citā spēlē.','Limited sample. Check another game.')
+   :t('Nav neatkarīgu salīdzinājuma raundu.','No independent comparison rounds.')));
+  right.append(lanesHost,practice,html('p','tb-small',t('Raundu katrā intervālā skaita vienreiz. Beigu sekunde nav iekļauta. Nav zināma iedarbības vieta vai iznākums.',
+   'Each round counts once per window. End times are excluded. Impact locations and outcomes are unknown.')));
+  change();
+ }
+ library=mountPlaybook(shelf,{state,map,filter,t,privateView,demo,onLoad:snapshot=>{
+  ink.reset();
+  Object.assign(state,snapshot);
+  zone.select.value=state.zone;primary.select.value=state.start;alt.select.value=state.alternative;
+  input.value=state.notes;input.dispatchEvent(new Event('input'));
+  refresh();
+ }});
+ refresh();
+ return ()=>{observer.disconnect();ink.dispose();library.dispose()};
+}
+
+return {mountBoard};})();
+const {pregameProfiles,prepPanel}=(()=>{
+
+
+
+// Each ability gets a zone using only its first game (or discovery series).
+// Narrow the input first. Extra rosters, sides and maps cannot add evidence.
+function pregameProfiles(data,comparisons,filter,privateView=false){
+ const map=data.maps.find(m=>m.name===filter.map);
+ if(!map)return [];
+ const pairs=new Map(),sources=[data,...(privateView?comparisons:[])];
+ sources.forEach((s,i)=>{
+  const area=s.maps.find(m=>m.name===map.name);
+  if(!area||!area.bounds.every((n,j)=>n===map.bounds[j]))return;
+  for(const row of s.rounds){
+   if(row.team!==filter.team||row.map!==map.name||row.side!==filter.side)continue;
+   const key=JSON.stringify([row.player,row.ability]);
+   if(i===0&&!pairs.has(key))pairs.set(key,{player:row.player,ability:row.ability,first:row.matchId,groups:sources.map(()=>({maps:[map],rounds:[]}))});
+   pairs.get(key)?.groups[i].rounds.push(row);
+  }
+ });
+ const profiles=[];
+ for(const {player,ability,first,groups} of pairs.values()){
+  const discovery=groups[0].rounds.filter(r=>r.valid&&(privateView||r.matchId===first));
+  if(!discovery.length)continue;
+  const [zone,base]=map.zones.map(z=>[z.name,discovery.reduce((n,r)=>n+Number(r.casts.some(c=>c.t>=0&&c.t<20&&contains(z,c))),0)]).sort((a,b)=>b[1]-a[1])[0];
+  if(!base)continue;
+  const f={...filter,player,ability,zone,from:0,to:20};
+  const study=compareGames(groups[0],groups.slice(1),f,privateView);
+  const x=lateEvidence(study,f);
+  const held=study.entries.filter(e=>e.series>0&&e.sample.total);
+  const rounds=held.flatMap(e=>e.sample.rounds);
+  const {count,total,sets:games,covered:seen}=study;
+  const series=new Map();
+  for(const e of held){
+   if(!series.has(e.series))series.set(e.series,{ids:[],total:0,count:0,series:e.series});
+   const s=series.get(e.series);s.ids.push(e.id);s.total+=e.sample.total;s.count+=e.sample.count;
+  }
+  const distribution=[...series.values()];
+  const measured=distribution.filter(s=>s.total>=3);
+  const freq=measured.map(s=>s.count/s.total);
+  const spread=freq.length>=2?Math.max(...freq)-Math.min(...freq):null;
+  const mixed=spread!==null&&spread+1e-10>=.30;
+  const recurrent=!mixed&&measured.filter(s=>s.count).length>=2&&total>=10&&count*5>=3*total;
+  const delta=total?Math.round(1000*(count/total-base/discovery.length))/10:null;
+  const timed=rounds.filter(r=>r.match).map(r=>r.hits.find(c=>contains(map.zones.find(z=>z.name===zone),c)).t).sort((a,b)=>a-b);
+  const mid=Math.floor(timed.length/2),median=timed.length?(timed[mid]+timed[Math.floor((timed.length-1)/2)])/2:null;
+  profiles.push({first,base,baseTotal:discovery.length,player,ability,zone,count,total,games,seen,
+   rate:total?Math.round(100*count/total):null,recurrent,rounds,distribution,mixed,spread,delta,median,x,ref:study.entries.filter(e=>!e.series).flatMap(e=>e.sample.rounds)});
+ }
+ return profiles.sort((a,b)=>Number(b.recurrent)-Number(a.recurrent)||Number(!!b.total)-Number(!!a.total)||b.count*a.total-a.count*b.total||b.total-a.total||b.base-a.base);
+}
+
+const el=(tag,c,txt)=>{const a=document.createElement(tag);if(c)a.className=c;if(txt!=null)a.textContent=txt;return a};
+const button=(txt,fn,cls='outline')=>{const b=el('button',cls,txt);b.onclick=fn;return b};
+function prepPanel(box,{profiles,filter,lv,privateView,sourceLabel,select,open,state}){
+ const t=(a,b)=>lv?a:b;
+ const root=el('section','mp');
+ box.replaceChildren(root);
+ if(!profiles.length){
+  root.append(el('div','mp-empty card',t('Šajā atlasē nav sākuma aktivizāciju. Nomaini komandu, karti vai pusi.','No opening casts in this selection. Try another team, map or side.')));return;
+ }
+ const current=profiles.find(h=>h.player===filter.player&&h.ability===filter.ability)??profiles[0];
+ const roster=el('article','card mp-roster'),review=el('article','card mp-review');
+ const eyebrow=(s)=>el('div','mp-tag',s);
+ const intro=el('div','mp-intro');
+ intro.append(eyebrow(t('Pretinieka profils','Opponent profile')),el('h2','',filter.team),el('p','',filter.map+'   /   '+(filter.side==='defense'?t('Aizsardzība','Defense'):t('Uzbrukums','Attack'))+'   /   0–20 s'));
+ const label=el('div','mp-listtitle',t('Spēlētājs un spēja','Player and ability'));
+ label.append(el('span','',t('Citās spēlēs','Other games')));
+ roster.append(intro,label);
+ const list=el('div','mp-rows');
+ for(const h of profiles){
+  const b=button('',()=>{select(h);if(matchMedia('(max-width:760px)').matches)document.querySelector('.mp-review')?.scrollIntoView({block:'start'})},'mp-person');
+  b.setAttribute('aria-pressed',String(h===current));
+  const names=el('span');names.append(el('b','',h.player),el('small','',h.ability+'   /   '+h.zone));
+  const stat=el('span');stat.append(el('b','',h.rate===null?'—':h.rate+'%'),el('small','',h.total?h.count+'/'+h.total:t('Nav datu','No data')));
+  b.append(names,stat);list.append(b);
+ }
+ roster.append(list,el('p','mp-note',t('Zonu izvēlas pēc biežākās aktivizācijas vietas pirmajā spēlē vai atskaites sērijā.','Each zone comes from the most frequent cast origin in the first game or reference series.')));
+ root.append(roster,review);
+ const h=current,x=h.x;
+ const heading=el('div','mp-heading'),head=el('div');
+ head.append(eyebrow(t('Pirms spēles','Match preparation')),el('h2','',h.player+'   /   '+h.ability));
+ const flag=el('span','mp-flag '+(h.recurrent?'mint':'amber'),h.mixed?t('Atšķiras pa sērijām','Varies by series'):h.recurrent?t('Atkārtojas','Recurring'):t('Vēl jāpārbauda','Needs review'));
+ heading.append(head,flag);review.append(heading);
+ const stats=el('div','mp-stats');
+ const metric=(title,val,hint)=>{const b=el('div');b.append(el('small','',title),el('strong','',val),el('small','',hint));stats.append(b)};
+ metric(t('Sākuma zona','Opening zone'),h.zone,t('Atskaitē ','Reference ')+h.base+'/'+h.baseTotal);
+ metric(t('Salīdzinājumā','Comparison'),h.total?h.rate+'%':'—',h.total?h.count+' / '+h.total+t(' raundi',' rounds'):t('Nav datu','No data'));
+ metric(t('Pirmās aktivizācijas mediāna','Median first cast'),h.median==null?'—':h.median.toLocaleString(lv?'lv-LV':'en-US',{maximumFractionDigits:1})+' s',t('Zonā · ','In zone · ')+h.count+t(' raundi',' rounds'));
+ review.append(stats);
+ const row=(name,n,d,ref=false)=>{
+  const line=el('div','mp-trace'+(ref?' mp-base':''));
+  const axis=el('span','mp-axis');axis.title=name;axis.textContent=name;
+  const p=el('progress');p.max=d;p.value=n;p.setAttribute('aria-label',name);
+  line.append(axis,p,el('b','',n+'/'+d),el('span','',Math.round(n/d*100)+'%'));
+  return line;
+ };
+ const graph=el('div','mp-graph');
+ graph.append(eyebrow(t('Aktivizācijas zonā   /   0–20 s','Casts from zone   /   0–20 s')),row(t('Atskaite','Reference'),h.base,h.baseTotal,true));
+ for(const s of h.distribution)graph.append(row(s.ids.join(' + '),s.count,s.total));
+ const shift=h.mixed?t('Atšķirība starp sērijām sasniedz ','Across series the spread reaches ')+Math.round(h.spread*100)+t(' procentpunktus. Pārbaudi atsevišķās spēles.',' percentage points. Check individual games.'):
+ h.delta===null?t('Nav derīga salīdzinājuma. Izvēlies citu spēlētāju vai karti.','No eligible comparison. Try another player or map.'):
+ t('Atšķirība pret atskaiti ','Change from reference ')+(h.delta>0?'+':'')+h.delta.toLocaleString(lv?'lv-LV':'en-US')+t(' p. p. Spēles salīdzinātas avota secībā.',' pp. Games appear in source order.');
+ graph.append(el('p','mp-note',shift));review.append(graph);
+ const call=el('div','mp-call'),quiet=el('div','mp-quiet');
+ quiet.append(eyebrow(t('Pēc klusām 5 s','After a quiet 5 s')),el('strong','',x.rate==null?'—':x.late+'/'+x.quiet),el('small','',t('Aktivizē 5–20 s','Cast at 5–20 s')));
+ const copy=el('div');
+ const plan=h.mixed||x.drift||x.concentrated?t('Trenē divus scenārijus','Practice both scenarios'):x.recommend?t('Pārbaudi zonu vēlreiz','Recheck the zone'):t('Vispirms pārbaudi piemērus','Review the evidence first');
+ const why=h.mixed||x.drift||x.concentrated?t('Sērijas atšķiras. Izmēģini agru un vēlu ieeju zonā. Izvēli balsti katra raunda novērojumos.','The series disagree. Rehearse both early and late entries. Use fresh information to choose in each round.'):x.recommend?
+ t('Pirms ieejas zonā '+h.zone+' pārbaudi to vēlreiz. Tikmēr piesedz otru pieeju.','Check '+h.zone+' again before committing. Keep the second lane covered.'):
+ !x.supported?t('Pievieno vēl vienu neatkarīgu sēriju. Līdz tam salīdzini atsevišķus raundus un treniņā pārbaudi abus ieejas laikus.','Add independent series before relying on this read. Compare rounds and test two entry times in practice.'):
+ t('Vēla aktivizācija nav dominējoša. Pārskati izņēmumus un treniņā salīdzini ieejas laikus.','Late activations are uncommon in this sample. Review exceptions and compare entry times in practice.');
+ const grade=el('span','mp-grade');grade.dataset.kind=x.strength;
+ const grades={limited:t('ierobežots','limited'),mixed:t('pretrunīgs','mixed'),moderate:t('vidējs','moderate'),strong:t('spēcīgs','strong')};
+ grade.append(t('Pamatojums · ','Evidence · '),el('b','',grades[x.strength]));
+ copy.append(el('h3','',plan),el('p','',why),grade);call.append(quiet,copy);review.append(call);
+ const actions=el('div','mp-actions');
+ actions.append(button(t('Atvērt simulatoru →','Open simulator →'),()=>open(h,'board'),'accent'),button(t('Salīdzināt','Compare'),()=>open(h,'compare')),button(t('Skatīt raundus','Replay rounds'),()=>open(h,'replay')));
+ if(!privateView)actions.append(button(t('Trenera PDF','Coach brief'),()=>open(h,'brief')));
+ review.append(actions);
+ if(state?.notes?.trim()){
+  const memo=el('div','mp-memo');
+  memo.append(eyebrow(t('Piezīmes no simulatora','Simulator notes')),el('p','',state.notes));review.append(memo);
+ }
+ const info=el('details','mp-method');
+ info.append(el('summary','',t('Kā lasīt skaitļus?','How to read these numbers')),el('p','',t('Sākuma paradums atkārtojas, ja tas novērots vismaz 60% no vismaz desmit salīdzinājuma raundiem vismaz divās sērijās ar trim vai vairāk raundiem katrā. Atšķirība vismaz 30 procentpunktu apmērā starp šādām sērijām tiek atzīmēta atsevišķi. Vēlo aktivizāciju daļā ieskaita tikai raundus bez aktivizācijas zonā pirmajās piecās sekundēs.','Recurring requires 60% across at least ten comparison rounds, with hits in two or more series of at least three eligible rounds each. A spread of 30 percentage points across qualifying series is flagged separately. The late fraction counts only rounds without a cast here in the first five seconds.')));
+ review.append(info);
+}
+
+return {pregameProfiles,prepPanel};})();
 (()=>{
+
+
+
+
+
 
 
 
@@ -1194,6 +3416,54 @@ const element=(tag,cls='',txt)=>{
 };
 const click=(s,fn)=>{$(s).onclick=fn};
 const demoData=validate(example());
+const initial=new URLSearchParams(location.search).get('view');
+let panel=['prep','board','self','replay'].includes(initial)?initial:'',beforeSheet='',stopReplay=null,pinned=null;
+const boards=new Map();
+function leaveExtra(){
+ if(stopReplay)stopReplay();
+ stopReplay=null;
+ const host=$('#extra');if(host)host.replaceChildren();
+ const wasSelf=panel==='self'||panel==='prep';
+ panel='';
+ if(wasSelf)syncOptions();
+}
+function jumpPanel(name){
+ if(privateView&&name==='brief')return;
+ const prev=panel;
+ leaveExtra();panel=name;
+ if(name==='brief')beforeSheet=prev;
+ if(name==='self'||name==='prep'){view='scout';syncOptions()}
+ render();
+ if(name)window.scrollTo(0,0);
+}
+function pickLate(row){
+ const e=study.entries.find(x=>x.sample.rounds.includes(row));
+ if(!e)return;
+ pinned=row;selectedGame=e;result=e.sample;focus=true;zoom=false;chosen=e.sample.rounds.indexOf(row);
+ render();$('#mapTitle').scrollIntoView({block:'center'});
+}
+function boardFor(h){
+ const key=JSON.stringify([filter.team,filter.map,filter.side,h.player,h.ability]);
+ if(!boards.has(key))boards.set(key,{});
+ return boards.get(key);
+}
+function boardRound(row){
+ leaveExtra();mode=1;view='scout';comparing=true;filter.zone=row.zone;manualZone=true;
+ focus=false;chosen=-1;page=0;selectedGame=null;update();
+ const entry=study.entries.find(e=>e.id===row.matchId&&e.sample.total);
+ const chosenRow=entry?.sample.rounds.find(r=>r.round===row.round);
+ if(chosenRow)pickLate(chosenRow);
+}
+function setProfile(h){
+ mode=1;Object.assign(filter,{player:h.player,ability:h.ability,zone:h.zone});manualZone=true;
+ focus=false;chosen=-1;page=0;selectedGame=null;zoom=false;pinned=null;
+}
+function openHabit(h,where='compare'){
+ leaveExtra();view='scout';comparing=true;setProfile(h);update();
+ if(where==='board')boardFor(h).zone=h.zone;
+ if(where!=='compare')jumpPanel(where);
+ window.scrollTo(0,0);
+}
 const privateView=!!document.querySelector('meta[name="local-pilot"][content="grid"]');
 let manualZone=false;
 let comparing=new URLSearchParams(location.search).get('view')==='compare';
@@ -1209,6 +3479,7 @@ let mode=1;
 function period(i){return [tr('Pirms sākuma','Pre-round'),'0–20 s','20–40 s','40+ s',tr('Viss raunds','All live'),tr('Ar sagatavošanos','Incl. pre-round')][i]}
 const side=s=>s==='defense'?tr('Aizsardzība','Defense'):tr('Uzbrukums','Attack');
 const paths={
+ play:'M7 4v16l13-8Z',
  compare:'M3 19V8h4v11H3Zm7 0V3h4v16h-4Zm7 0v-8h4v8h-4Z',
  scout:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
  log:'M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1',
@@ -1225,32 +3496,38 @@ const paths={
 const ico=k=>'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(k==='dot'?4:1.75)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
 const original=()=>data===demoData;
 function setup(){
+ if(stopReplay){stopReplay();stopReplay=null}
  document.documentElement.lang=lv?'lv':'en';
  $('#app').innerHTML=`
  <header><div class="page bar">
   <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MiA0MiIgZmlsbD0ibm9uZSI+CjxwYXRoIGQ9Ik0yIDdoMzhsLTUgOEg3TDIgN1oiIGZpbGw9IiM3NmYzY2IiLz4KPHBhdGggZD0ibTkgMTkgOSAxNWg2bDktMTVoLTlsLTMgNi0zLTZIOVoiIGZpbGw9IiM3NmYzY2IiLz4KPC9zdmc+Cg==" alt="" width="39" height="39"><div>Tactical Vision<small>ARLANIKO</small></div></div>
   <nav aria-label="${tr('Skati','Views')}">
+    <button id="prep">${ico('report')}${tr('Plāns','Match prep')}</button>
     <button id="scout">${ico('scout')}${tr('Analīze','Scout')}</button>
     <button id="compare">${ico('compare')}${tr('Salīdzināt','Compare')}</button>
+    <button id="replay">${ico('play')}${tr('Atkārtot','Replay')}</button>
+    <button id="board">${ico('grid')}${tr('Simulators','Simulator')}</button>
+    <button id="selfScout">${ico('target')}${tr('Mūsu komanda','Self-scout')}</button>
     <button id="log">${ico('log')}${tr('Raundi','Round log')}</button>
-    <button id="how">${ico('info')}${tr('Metode','Method')}</button>
   </nav>
-  <div class="util"><button id="lang" aria-label="${tr('Switch to English','Pārslēgt latviski')}">${tr('EN','LV')}</button><button class="outline" id="open">${ico('folder')}${tr('Dati','Data')}</button></div>
+  <div class="util"><button id="how" title="${tr('Metode','Method')}" aria-label="${tr('Metode','Method')}">${ico('info')}</button><button id="lang" aria-label="${tr('Switch to English','Pārslēgt latviski')}">${tr('EN','LV')}</button><button class="outline" id="open">${ico('folder')}${tr('Dati','Data')}</button></div>
  </div></header>
  <main class="page">
-  <section class="headline"><div><div class="eyebrow"><span class="game">VALORANT</span><span class="slash">/</span>${tr('Pretinieku izpēte','Opponent scouting')}</div>
+  <section class="headline"><div><div class="eyebrow"><span class="game">VALORANT</span><span class="slash">/</span><span id="perspective"></span></div>
   <h1 id="pageTitle"></h1></div>
-  <div class="headActions"><span class="badge" id="source"></span><button class="accent" id="export">${ico('report')}${tr('Eksportēt atskaiti','Export brief')}</button></div></section>
+  <div class="headActions"><span class="badge" id="source"></span><button class="outline" id="export">${ico('report')}${tr('TXT dati','Round TXT')}</button><button class="accent" id="sheet">${ico('report')}${tr('Trenera PDF','Coach brief')}</button></div></section>
   <section id="explore" hidden aria-label="${tr('Atkārtotas pozīcijas','Recurring positions')}"></section>
   <section class="filters" aria-label="${tr('Filtri','Filters')}">
    ${[['team','Komanda','Team'],['map','Karte','Map'],['player','Spēlētājs','Player'],['ability','Spēja','Ability'],['side','Puse','Side'],['time','Laiks','Time window']].map(([id,a,b])=>'<label>'+tr(a,b)+'<select id="'+id+'"></select></label>').join('')}
    <button id="reset" title="${tr('Sākuma izvēle','Reset filters')}" aria-label="${tr('Sākuma izvēle','Reset filters')}">${ico('reset')}</button>
   </section>
+  <section id="extra" hidden></section>
   <section id="mainView">
    <section id="comparison" hidden aria-label="${tr('Salīdzināmās spēles','Game comparison')}">
     <div class="compareHead"><h2>${ico('compare')}<span id="studyName"></span></h2>
     <span id="studySummary" aria-live="polite"></span></div>
     <div id="gameList"></div>
+    <section id="lateRead" hidden aria-live="polite"></section>
     <div class="studyWarnings"><span id="smallNote" hidden></span><span id="patchNote" hidden></span>
      <span id="slideHint" hidden>${tr('Velc, lai skatītu citas spēles →','Swipe to see more games →')}</span>
     </div>
@@ -1292,12 +3569,13 @@ function setup(){
    <div class="scroll"><table><thead><tr>${[tr('Spēle','Match'),tr('Raunds','Round'),tr('Atlasītā zona','Selected zone'),tr('Lietošanas brīdis un pozīcija','Time and cast coordinates'),''].map(t=>'<th>'+t+'</th>').join('')}</tr></thead><tbody id="records"></tbody></table></div>
    <div class="cardbar"><button id="earlier">${ico('left')}${tr('Atpakaļ','Previous')}</button><span id="page"></span><button id="later">${tr('Tālāk','Next')}${ico('right')}</button></div>
   </section>
-  <footer><span id="foot"></span><span>TACTICAL VISION &nbsp; / &nbsp; 0.3.1</span></footer>
+  <footer><span id="foot"></span><span>TACTICAL VISION &nbsp; / &nbsp; 0.6.0</span></footer>
  </main>
  <dialog id="modal" aria-labelledby="modalHeading"><div class="cardbar"><h2 id="modalHeading"></h2><button id="close" aria-label="${tr('Aizvērt','Close')}">${ico('close')}</button></div><div id="body"></div></dialog>`;
  click('#lang',()=>{lv=!lv;const u=new URL(location.href);u.searchParams.set('lang',lv?'lv':'en');if(location.protocol==='http:')history.replaceState(null,'',u);setup()});
  click('#how',method);click('#open',manage);click('#close',()=>$('#modal').close());
- click('#export',brief);
+ click('#export',brief);click('#prep',()=>jumpPanel('prep'));click('#board',()=>jumpPanel('board'));
+ click('#replay',()=>jumpPanel('replay'));click('#selfScout',()=>jumpPanel('self'));click('#sheet',()=>jumpPanel('brief'));
  click('#reset',()=>{density=true;contextOn=true;overlay=true;selectedGame=null;applyPattern(leaders[0]?.filter||{})});
  click('#reference',()=>{overlay=!overlay;plot()});
  click('#zoom',()=>{zoom=!zoom;plot()});
@@ -1310,7 +3588,7 @@ function setup(){
   $('#context').hidden=false;
  }
  click('#scout',()=>switchComparison(false));click('#compare',()=>switchComparison(true));click('#back',showScout);
- click('#log',()=>{view='log';page=Math.max(0,Math.floor(chosen/per));render()});
+ click('#log',()=>{leaveExtra();view='log';page=Math.max(0,Math.floor(chosen/per));render()});
  click('#heat',()=>{density=true;plot()});click('#dots',()=>{density=false;plot()});
  click('#exception',()=>{
   let idx=result.rounds.findIndex((r,i)=>i>chosen&&!r.match);
@@ -1332,13 +3610,13 @@ function setup(){
  for(const name of ['team','map','player','ability','side','time']){
   $('#'+name).onchange=e=>{
    if(name==='time')mode=Number(e.target.value);else filter[name]=e.target.value;
-   manualZone=false;filter.zone=null;selectedGame=null;chosen=-1;focus=false;zoom=false;page=0;update();
+   pinned=null;manualZone=false;filter.zone=null;selectedGame=null;chosen=-1;focus=false;zoom=false;page=0;update();
   };
  }
  update();
 }
 function applyPattern(f){
- manualZone=false;filter={...f};mode=1;chosen=-1;view='scout';focus=false;zoom=false;page=0;
+ pinned=null;manualZone=false;filter={...f};mode=1;chosen=-1;view='scout';focus=false;zoom=false;page=0;
  if($('#modal').open)$('#modal').close();
  update();
 }
@@ -1362,9 +3640,10 @@ function explore(){
 }
 function showScout(){view='scout';render()}
 function switchComparison(enable){
+ leaveExtra();
  if(enable===comparing){showScout();return}
  if(!manualZone&&!privateView)filter.zone=null;
- comparing=enable;selectedGame=null;overlay=true;focus=false;chosen=-1;page=0;view='scout';
+ pinned=null;comparing=enable;selectedGame=null;overlay=true;focus=false;chosen=-1;page=0;view='scout';
  if(location.protocol==='http:'){
   const u=new URL(location.href);
   if(comparing)u.searchParams.set('view','compare');else u.searchParams.delete('view');
@@ -1375,7 +3654,7 @@ function switchComparison(enable){
 function chooseGame(i){
  const entry=study.entries[i];
  if(!entry?.sample.total)return;
- selectedGame=entry;result=entry.sample;
+ pinned=null;selectedGame=entry;result=entry.sample;
  chosen=Math.max(0,result.rounds.findIndex(r=>r.match));page=0;focus=false;
  render();
  const current=$('#gameList [aria-pressed=true]');
@@ -1472,14 +3751,19 @@ function refreshComparison(){
 const mapNow=()=>data.maps.find(m=>m.name===filter.map);
 const activeZone=()=>mapNow().zones.find(z=>z.name===filter.zone);
 let page=0;const per=15;
-function update(){
+function syncOptions(){
  let pool=data.rounds;
- for(const k of ['team','map','player','ability','side']){
+ // Self-scout chooses a side for the full team, before any hidden player filters.
+ const order=(panel==='self'||panel==='prep')?['team','map','side','player','ability']:['team','map','player','ability','side'];
+ for(const k of order){
   const values=[...new Set(pool.map(r=>r[k]))];
   if(!values.includes(filter[k]))filter[k]=values[0];
   const el=$('#'+k);el.replaceChildren(...values.map(t=>new Option(k==='side'?side(t):t,t)));el.value=filter[k];
   pool=pool.filter(r=>r[k]===filter[k]);
  }
+}
+function update(){
+ syncOptions();
  $('#time').replaceChildren(...modes.map((m,i)=>new Option(period(i),String(i))));
  $('#time').value=mode;
  [filter.from,filter.to]=modes[mode];
@@ -1491,8 +3775,8 @@ function update(){
  if(chosen<0)focus=false;
  render();
 }
-function selectZone(z){manualZone=true;filter.zone=z;if(!focus)chosen=-1;focus=false;page=0;update()}
-function selectRound(i){if(i>=0&&i<result.total){chosen=i;render()}}
+function selectZone(z){pinned=null;manualZone=true;filter.zone=z;if(!focus)chosen=-1;focus=false;page=0;update()}
+function selectRound(i){if(i>=0&&i<result.total){chosen=i;pinned=result.rounds[i];render()}}
 function press(q,on){$(q).setAttribute('aria-pressed',String(on))}
 function plot(){
  press('#heat',density);press('#dots',!density);
@@ -1537,7 +3821,62 @@ function cue(){
  const suggestion=privateView?preparation(result,filter,lv):'';
  return suggestion?suggestion+' '+tr('Apstiprini citā spēlē.','Verify in a second game.'):o.note;
 }
+function addBoardOutput(extra,state){
+ const overlay=element('div','tv-out');
+ overlay.append(element('span','badge',sourceLabel()));
+ extra.querySelector('.tb-head').append(overlay);
+ if(privateView)return;
+ const btn=choice(tr('Plāna PDF','Plan PDF'),()=>window.print(),'outline');btn.id='planPdf';overlay.append(btn);
+ const caption=element('div','tv-plan-notes');
+ const refresh=()=>{
+  const text=(state.notes||'').trim();
+  caption.replaceChildren(element('b','',tr('Komandas piezīmes','Team notes')),document.createTextNode(text||'___________________________________________________'));
+ };
+ extra.querySelector('.tb').append(caption);
+ extra.querySelector('.tb-notes textarea').addEventListener('input',refresh);refresh();
+}
+function extraView(){
+ const group=panel==='self'||panel==='prep',extra=$('#extra');
+ extra.hidden=!panel;extra.replaceChildren();
+ const prep=panel==='prep',board=panel==='board';
+ $('#perspective').textContent=panel==='self'?tr('Pašu analīze','Self-scouting'):prep?tr('Pirmās 20 sekundes','First 20 seconds'):tr('Pretinieku izpēte','Opponent scouting');
+ $('.filters').classList.toggle('team-mode',group);
+ $('.filters').hidden=!!panel&&!group;
+ $('.headline').hidden=!!panel&&!group;
+ $('#sheet').hidden=privateView||!!panel;
+ press('#selfScout',panel==='self');press('#prep',prep);press('#board',board);press('#replay',panel==='replay');
+ const label=sourceLabel();$('#source').textContent=label;
+ $('#foot').textContent=privateView?tr('GRID · Tikai šajā datorā','GRID · Local only'):original()?tr('Simulēti dati','Simulated data'):tr('Lokāls imports','Local import');
+ if(!panel)return;
+ for(const id of ['#mainView','#logView','#explore','#export'])$(id).hidden=true;
+ for(const id of ['#compare','#scout','#log'])press(id,false);
+ if(group){
+   $('#pageTitle').textContent=prep?tr('Spēles plāns','Match prep'):tr('Komandas paradumi','Team tendencies');
+   const profiles=pregameProfiles(data,comparisons,filter,privateView);
+   if(prep){
+    const active=profiles.find(h=>h.player===filter.player&&h.ability===filter.ability)??profiles[0];
+    prepPanel(extra,{profiles,filter,lv,privateView,sourceLabel:label,
+      select:h=>{setProfile(h);update()},open:(h,where)=>openHabit(h,where),state:active?boardFor(active):null});
+   }else selfPanel(extra,{data,filter,lv,demo:original(),inspect:openHabit,habits:profiles.filter(h=>h.total)});
+   return;
+ }
+ const currentStudy=study||compareGames(data,comparisons,filter,privateView);
+ if(board){
+   const state=boardFor(filter);
+   if(state.map&&state.chosenZone!==filter.zone)state.zone=filter.zone;
+   state.chosenZone=filter.zone;
+   const allData=privateView?{...data,rounds:[data,...comparisons].flatMap(d=>d.rounds)}:data;
+   stopReplay=mountBoard(extra,{data,allData,filter:{...filter},lv,demo:original(),privateView,study:currentStudy,state,onPick:boardRound});
+   addBoardOutput(extra,state);
+ }else if(panel==='replay'){
+   const source=original()?{...data,replayRounds:demoOpposition(data)}:privateView?{...data,rounds:[data,...comparisons].flatMap(d=>d.rounds)}:data;
+   stopReplay=mountReplay(extra,{data:source,filter:{...filter},study:currentStudy,lv,demo:original(),privateView,selected:pinned,onSelect:r=>{pinned=r},onClose:()=>jumpPanel('')});
+ }else if(panel==='brief'&&!privateView)coachSheet(extra,{data,study:currentStudy,filter,lv,demo:original(),map:mapNow(),source:label,side:side(filter.side),period:period(mode),onClose:()=>jumpPanel(beforeSheet),selected:pinned});
+}
 function render(){
+ if(stopReplay){stopReplay();stopReplay=null}
+ extraView();
+ if(panel)return;
  $('#pageTitle').textContent=comparing?tr('Salīdzinājums pa spēlēm','Game comparison'):tr('Spēju izmantošana','Ability patterns');
  $('#export').hidden=privateView||comparing;
  $('#mainView').classList.toggle('comparing',comparing);
@@ -1548,6 +3887,7 @@ function render(){
  $('#mainView').hidden=view!=='scout';$('#logView').hidden=view!=='log';
  if(view==='log'){log();return}
  showComparison();
+ if(comparing)latePanel($('#lateRead'),{study,filter,lv,pick:pickLate,play:()=>jumpPanel('replay')});
  $('#mapTitle').textContent=filter.map+(focus&&result.rounds[chosen]?'  ·  '+roundKey(result.rounds[chosen]):selectedGame?.id?'  ·  '+selectedGame.id:'');
  $('#mapType').textContent=focus&&result.rounds[chosen]?status(result.rounds[chosen]):original()?tr('Shematiska karte','Schematic map'):tr('Spēlētāja pozīcija · mērķis nav zināms','Player position · target unknown');
  $('#zones').replaceChildren(...mapNow().zones.map(z=>{
@@ -1610,7 +3950,7 @@ function log(){
  page=Math.max(0,Math.min(page,last));
  for(const [j,row] of result.rounds.slice(page*per,(page+1)*per).entries()){
    const line=element('tr'),action=element('td');
-   action.append(choice(tr('Kartē →','Locate →'),()=>{chosen=page*per+j;focus=true;zoom=false;showScout();$('#mainView').scrollIntoView({block:'start'})},'locate'));
+   action.append(choice(tr('Kartē →','Locate →'),()=>{chosen=page*per+j;pinned=result.rounds[chosen];focus=true;zoom=false;showScout();$('#mainView').scrollIntoView({block:'start'})},'locate'));
    line.append(element('td','',row.matchId),element('td','','R'+row.round),element('td',row.match?'highlight':'',status(row)),element('td','',row.hits.map(coords).join('   /   ')||'—'),action);tbody.append(line);
  }
  $('#page').textContent=(page+1)+' / '+(last+1);$('#earlier').disabled=page===0;$('#later').disabled=page===last;
@@ -1669,10 +4009,21 @@ function method(){
  'Pirmajās 20 sekundēs katru raundu ieskaita vienreiz pēc pirmās aktivizēšanas izvēlētajā aplī. Piecu sekunžu intervāla sākumu ieskaita, beigas neieskaita. Joslas rāda daļu no visiem derīgajiem spēles raundiem atlasē, arī tiem, kuros spēju nelietoja vai lietoja tikai citviet. Aktivizēšanas vieta neatklāj spējas galamērķi vai iedarbību.',
  'Each round counts once, at the first cast from inside the circle during the opening 20 seconds. Each five-second interval includes its start and excludes its end. Bars use all valid filtered rounds in each game, including rounds without casts or with casts elsewhere only. The cast origin does not tell us where the ability landed or what effect it had.')]);
  if(!privateView)sections.push([tr('Spēļu secība','Game order'),tr('Sākotnējo zonu nosaka pirmā atbilstošā spēle failā. Katrai nākamajai spēlei pieņem atsevišķu sēriju. Pārbaudi identitātes un noņem dublikātus pirms importa.','The first matching game in file order is the reference. Each subsequent match ID is treated as a separate series. Verify identities and deduplicate before importing.')]);
+ sections.push([tr('Vēlā aktivizācija','Late activation'),tr(
+ 'Tikai salīdzinājuma spēlēs un tikai 0–20 s logā. Izslēdz raundus ar lietojumu aplī pirmajās 5 sekundēs. No atlikušajiem saskaita tos ar lietojumu aplī no 5 s līdz 20 s, 20 s neieskaitot. Ieteikumam vajag vismaz 10 šādus sākotnēji klusus raundus no vismaz divām papildu sērijām. Pie 50% vai vairāk iesakām atkārtotu pārbaudi.',
+ 'Only in the 0–20 s view. Leave out the reference game. Among valid rounds with no cast from the circle in the first 5 seconds, count those with one from 5 s up to but excluding 20 s. We suggest a recheck at 50% or above, with at least ten initially quiet rounds across two or more other series. This is a practice rule.')]);
+ sections.push([tr('Divi raundi','Replay'),tr('Punkti parāda spēlētāju pozīcijas aktivizācijas brīdī. Demo pretējās puses notikumi ir simulēti tikai atskaņošanai. Importētām spēlēm attēlo tikai failā iekļautos notikumus.','Dots mark cast origins. In the demo the opposing events are staged for replay only. Imported games show only events supplied in the file.')]);
+ sections.push([tr('Treniņa plāns','Rehearsal'),tr(
+  'Izvēlies spēlētāja numuru un atzīmē punktus. Pārvieto kursoru ar bulttaustiņiem, izmanto Enter punktam un [ vai ] punkta izvēlei. Ar + un − maini laiku. Maršruti ir trenera zīmējums. Programma nepārbauda sienas, kustības ātrumu vai trāpījumus.',
+  'Choose a player number and mark points. Use arrows to move, Enter to add a point, [ or ] to select one and + or − to adjust timing. Routes are coach sketches. The board does not check walls, movement speed or hits.')]);
+ sections.push([tr('Plānu glabāšana','Plan storage'),tr(
+  'Bibliotēkā ir izvēlētās kartes, komandas, puses, spēlētāja un spējas plāni. Demonstrācijā tie glabājas pārlūkā, ja pieejama krātuve. Importētajos un privātajos datos plāni pazūd, pārlādējot lapu vai mainot datu kopu.',
+  'The library follows the selected map, team, side, player and ability. Demo saves use browser storage when available. Plans for imports and private data disappear on reload or dataset replacement.')]);
  for(const [title,txt] of sections)b.append(element('h3','',title),element('p','',txt));
 }
 function reset(d){
- manualZone=false;selectedGame=null;data=d;zoom=false;filter={};mode=1;chosen=-1;view='scout';focus=false;page=0;density=true;$('#modal').close();update();
+ leaveExtra();
+ pinned=null;boards.clear();manualZone=false;selectedGame=null;data=d;zoom=false;filter={};mode=1;chosen=-1;view='scout';focus=false;page=0;density=true;$('#modal').close();update();
 }
 function manage(){
  const b=dialog(tr('Datu avots','Data source'));
@@ -1711,7 +4062,9 @@ async function start(){
    patches=(report.comparisons||[]).map(item=>item.patchByMap||[]);
    screening=report.screening;
    leaders=patterns(data,Number.MAX_SAFE_INTEGER);
-   filter={...leaders[0]?.filter};
+   // For match preparation prefer a reference pattern with another eligible series.
+   const compatible=(initial==='prep'||initial==='board')&&leaders.find(({filter:f})=>compareGames(data,comparisons,f,true).total>0);
+   filter={...(compatible||leaders[0])?.filter};
   }catch{
    $('#app').replaceChildren(element('p','loadError',tr('Neizdevās nolasīt lokālos GRID datus. Pārbaudi vietējo serveri un pārlādē lapu.','Local GRID data unavailable. Check the local server and reload.')));
    return;
